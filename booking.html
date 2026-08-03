@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Book Your Visit — YuanU Medical Concierge</title>
+  <meta name="description" content="Book your healthcare coordination service with YuanU. Fill in your details and proceed to secure PayPal payment.">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;600&family=Lobster&display=swap" rel="stylesheet">
+
+  <style>
+  /* v5 Design System - 与网站其他页面完全一致 */
+  :root {
+    --teal-900: #0F2733; --teal-700: #16384A; --teal-500: #2E5A6E; --teal-100: #DCE6EA;
+    --gold-600: #9F7E4F; --gold-500: #B89668; --gold-200: #E8DCC4;
+    --ivory: #FAF7F2; --ivory-2: #F3EEE3; --rule: #E0DAD0; --rule-2: #CFC7B7;
+    --ink: #1B1F23; --ink-2: #3D4350; --muted: #6B7280;
+    --container: 1240px; --gutter: 24px;
+    --serif-en: "Cormorant Garamond", "Noto Serif SC", Georgia, serif;
+    --serif-zh: "Noto Serif SC", "Cormorant Garamond", serif;
+    --sans-en: "Inter", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
+    --sans-zh: "Noto Sans SC", "Inter", -apple-system, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--sans-en); font-weight: 400; font-size: 16px; line-height: 1.7; color: var(--ink); background: var(--ivory); -webkit-font-smoothing: antialiased; }
+  body[data-lang="zh"] { font-family: var(--sans-zh); }
+  body[data-lang="en"] .lang-zh, body[data-lang="zh"] .lang-en { display: none; }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; text-decoration: none; }
+  .container { max-width: var(--container); margin: 0 auto; padding: 0 var(--gutter); }
+  
+  /* topbar */
+  .topbar { border-bottom: 1px solid var(--rule); background: var(--ivory); position: sticky; top: 0; z-index: 100; backdrop-filter: blur(6px); }
+  .topbar-inner { display: flex; align-items: center; justify-content: space-between; padding: 16px var(--gutter); max-width: var(--container); margin: 0 auto; gap: 24px; }
+  .brand { display: flex; align-items: center; gap: 12px; font-family: var(--serif-en); font-weight: 600; font-size: 20px; color: var(--teal-900); }
+  .brand .mark { width: 36px; height: 36px; display: grid; place-items: center; border: 1px solid var(--teal-700); color: var(--teal-700); font-family: var(--serif-en); font-weight: 600; font-size: 17px; }
+  .brand .brand-line2 { display: block; font-family: var(--sans-en); font-size: 10px; letter-spacing: 0.18em; color: var(--gold-600); text-transform: uppercase; font-weight: 500; margin-top: 2px; }
+  .nav { display: flex; align-items: center; gap: 28px; }
+  .nav a { font-family: var(--sans-en); font-size: 13.5px; font-weight: 500; color: var(--ink-2); position: relative; padding: 6px 0; transition: color 0.2s; }
+  body[data-lang="zh"] .nav a { font-family: var(--sans-zh); font-size: 14px; }
+  .nav a::after { content: ""; position: absolute; left: 0; bottom: 0; width: 0; height: 1px; background: var(--teal-700); transition: width 0.3s ease; }
+  .nav a:hover { color: var(--teal-700); }
+  .nav a:hover::after, .nav a.active::after { width: 100%; }
+  .nav a.active { color: var(--teal-900); }
+  .lang-toggle { display: flex; border: 1px solid var(--rule-2); font-size: 12px; font-weight: 500; overflow: hidden; }
+  .lang-toggle button { background: transparent; border: 0; padding: 8px 14px; cursor: pointer; color: var(--muted); transition: background 0.2s, color 0.2s; }
+  .lang-toggle button.active { background: var(--teal-700); color: var(--ivory); }
+  
+  /* hero */
+  .hero { padding: 80px 0 60px; border-bottom: 1px solid var(--rule); background: radial-gradient(ellipse at top right, rgba(184,150,104,0.06), transparent 50%), var(--ivory); }
+  h1, h2, h3, h4 { font-family: var(--serif-en); color: var(--teal-900); font-weight: 500; }
+  body[data-lang="zh"] h1, body[data-lang="zh"] h2, body[data-lang="zh"] h3 { font-family: var(--serif-zh); font-weight: 600; }
+  h1 { font-size: clamp(36px, 4.5vw, 52px); line-height: 1.15; margin-bottom: 20px; }
+  p.lede { font-size: 18px; line-height: 1.7; color: var(--ink-2); max-width: 680px; }
+  .eyebrow { display: inline-flex; align-items: center; gap: 12px; font-size: 11px; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold-600); margin-bottom: 22px; }
+  .eyebrow::before { content: ""; width: 28px; height: 1px; background: var(--gold-500); }
+  
+  /* form section */
+  section.s { padding: 80px 0; border-bottom: 1px solid var(--rule); }
+  section.s.alt { background: var(--ivory-2); }
+  
+  /* package card */
+  .package-info { background: var(--ivory); border: 1px solid var(--rule); padding: 24px 28px; margin-bottom: 32px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+  .package-info .pkg-name { font-family: var(--serif-en); font-size: 22px; color: var(--teal-900); font-weight: 500; }
+  body[data-lang="zh"] .package-info .pkg-name { font-family: var(--serif-zh); font-weight: 600; }
+  .package-info .pkg-price { font-family: var(--mono); font-size: 24px; color: var(--teal-900); font-weight: 500; }
+  
+  /* form styles */
+  .booking-form { max-width: 720px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px; }
+  .form-group { margin-bottom: 20px; }
+  .form-group label { display: block; font-size: 14px; font-weight: 600; color: var(--teal-900); margin-bottom: 6px; }
+  .form-group label .req { color: #c0392b; margin-left: 2px; }
+  .form-group input, .form-group textarea, .form-group select {
+    width: 100%; padding: 12px 16px; border: 1px solid var(--rule-2); border-radius: 4px;
+    font-family: var(--sans-en); font-size: 15px; color: var(--ink); background: #fff;
+    transition: border-color 0.2s;
+  }
+  body[data-lang="zh"] .form-group input, body[data-lang="zh"] .form-group textarea { font-family: var(--sans-zh); }
+  .form-group input:focus, .form-group textarea:focus { outline: none; border-color: var(--teal-700); box-shadow: 0 0 0 2px rgba(22,56,74,0.1); }
+  .form-group textarea { min-height: 100px; resize: vertical; }
+  .form-group input::placeholder, .form-group textarea::placeholder { color: var(--muted); }
+  
+  .submit-btn {
+    display: inline-flex; align-items: center; gap: 10px; padding: 16px 36px;
+    background: var(--teal-700); color: var(--ivory); border: none; border-radius: 4px;
+    font-family: var(--sans-en); font-size: 15px; font-weight: 600; cursor: pointer;
+    transition: all 0.25s ease; margin-top: 8px;
+  }
+  body[data-lang="zh"] .submit-btn { font-family: var(--sans-zh); }
+  .submit-btn:hover { background: var(--teal-900); transform: translateY(-1px); }
+  .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+  .submit-btn .arrow { transition: transform 0.25s ease; }
+  .submit-btn:hover .arrow { transform: translateX(4px); }
+  
+  /* boundary block */
+  .boundary-block { padding: 28px 32px; border-left: 3px solid var(--gold-500); background: var(--ivory); margin: 32px 0; }
+  .boundary-block h4 { color: var(--teal-900); margin-bottom: 10px; font-size: 17px; }
+  .boundary-block p { color: var(--ink-2); font-size: 14px; line-height: 1.75; margin-bottom: 8px; }
+  .boundary-block p:last-child { margin-bottom: 0; }
+  
+  /* footer */
+  footer { background: var(--teal-900); color: rgba(250,247,242,0.78); padding: 80px 0 36px; }
+  .footer-grid { display: grid; grid-template-columns: 2.2fr 1fr 1fr 1fr; gap: 56px; margin-bottom: 56px; }
+  footer h4 { font-family: var(--serif-en); color: var(--ivory); font-size: 18px; font-weight: 500; margin-bottom: 16px; }
+  body[data-lang="zh"] footer h4 { font-family: var(--serif-zh); font-weight: 600; }
+  footer p { font-size: 13.5px; line-height: 1.7; margin-bottom: 10px; color: rgba(250,247,242,0.7); }
+  footer .micro { font-size: 11.5px; color: rgba(250,247,242,0.5); margin-top: 10px; }
+  footer ul { list-style: none; padding: 0; }
+  footer ul li { margin-bottom: 10px; }
+  footer ul li a { font-size: 13.5px; color: rgba(250,247,242,0.78); transition: color 0.2s; }
+  footer ul li a:hover { color: var(--gold-500); }
+  .footer-legal { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 28px; display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: rgba(250,247,242,0.5); flex-wrap: wrap; gap: 16px; }
+  .footer-legal .license { font-family: var(--mono); }
+  footer a.boundary-link { color: var(--gold-500); border-bottom: 1px dotted rgba(184,150,104,0.5); }
+  
+  /* responsive */
+  @media (max-width: 720px) {
+    .nav { display: none; }
+    .form-row { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+    .package-info { flex-direction: column; align-items: flex-start; }
+  }
+  
+  /* status message */
+  .form-status { padding: 12px 16px; border-radius: 4px; margin-top: 16px; font-size: 14px; display: none; }
+  .form-status.success { display: block; background: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+  .form-status.error { display: block; background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+  </style>
+</head>
+<body data-lang="en">
+
+<!-- HEADER -->
+<header class="topbar">
+  <div class="topbar-inner">
+    <a href="index.html" class="brand">
+      <span class="mark">Y</span>
+      <span>
+        YuanU
+        <span class="brand-line2 lang-en">Medical Concierge</span>
+        <span class="brand-line2 lang-zh">医疗协调</span>
+      </span>
+    </a>
+    <nav class="nav">
+      <a href="index.html"><span class="lang-en">Home</span><span class="lang-zh">首页</span></a>
+      <a href="about.html"><span class="lang-en">About</span><span class="lang-zh">关于</span></a>
+      <a href="why-beijing.html"><span class="lang-en">Why Beijing</span><span class="lang-zh">为什么北京</span></a>
+      <a href="screening.html"><span class="lang-en">Health Screening</span><span class="lang-zh">健康体检</span></a>
+      <a href="endoscopy.html"><span class="lang-en">Endoscopy</span><span class="lang-zh">胃肠镜</span></a>
+      <a href="patient-support.html"><span class="lang-en">Patient Support</span><span class="lang-zh">患者支持</span></a>
+      <a href="faq.html"><span class="lang-en">FAQ</span><span class="lang-zh">问答</span></a>
+    </nav>
+    <div class="lang-toggle" role="group" aria-label="language switch">
+      <button data-set-lang="en" class="active">EN</button>
+      <button data-set-lang="zh">中文</button>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="eyebrow">
+      <span class="lang-en">Booking</span>
+      <span class="lang-zh">预约</span>
+    </div>
+    <h1 class="lang-en">Book Your Visit</h1>
+    <h1 class="lang-zh">预约服务</h1>
+    <p class="lede lang-en">Complete the form below to submit your booking request. After submission, you will be redirected to PayPal for secure payment.</p>
+    <p class="lede lang-zh">请填写以下表单提交预约申请。提交后将跳转至 PayPal 完成安全付款。</p>
+  </div>
+</section>
+
+<!-- FORM SECTION -->
+<section class="s">
+  <div class="container">
+    
+    <!-- Package Info -->
+    <div class="package-info" id="packageInfo" style="display:none;">
+      <div>
+        <div class="pkg-name" id="pkgNameEn"></div>
+        <div class="pkg-name" id="pkgNameZh"></div>
+      </div>
+      <div class="pkg-price" id="pkgPrice"></div>
+    </div>
+
+    <form id="bookingForm" class="booking-form">
+      <input type="hidden" name="package_key" id="packageKey" value="">
+      <input type="hidden" name="package_name" id="packageName" value="">
+      <input type="hidden" name="price_usd" id="priceUsd" value="">
+
+      <!-- Row 1: Name + DOB -->
+      <div class="form-row">
+        <div class="form-group">
+          <label class="lang-en">Full Name <span class="req">*</span></label>
+          <label class="lang-zh">姓名 <span class="req">*</span></label>
+          <input type="text" name="Full Name" placeholder="" required>
+        </div>
+        <div class="form-group">
+          <label class="lang-en">Date of Birth <span class="req">*</span></label>
+          <label class="lang-zh">出生日期 <span class="req">*</span></label>
+          <input type="date" name="Date of Birth" required>
+        </div>
+      </div>
+
+      <!-- Row 2: Passport + Email -->
+      <div class="form-row">
+        <div class="form-group">
+          <label class="lang-en">Passport Number <span class="req">*</span></label>
+          <label class="lang-zh">护照号 <span class="req">*</span></label>
+          <input type="text" name="Passport Number" placeholder="e.g. AB1234567" required>
+        </div>
+        <div class="form-group">
+          <label class="lang-en">Email <span class="req">*</span></label>
+          <label class="lang-zh">邮箱 <span class="req">*</span></label>
+          <input type="email" name="Email" placeholder="your@email.com" required>
+        </div>
+      </div>
+
+      <!-- Row 3: Phone + Arrival Date -->
+      <div class="form-row">
+        <div class="form-group">
+          <label class="lang-en">Phone Number <span class="req">*</span></label>
+          <label class="lang-zh">电话 <span class="req">*</span></label>
+          <input type="tel" name="Phone Number" placeholder="+1 234 567 8900" required>
+        </div>
+        <div class="form-group">
+          <label class="lang-en">Planned Arrival Date <span class="req">*</span></label>
+          <label class="lang-zh">计划来京日期 <span class="req">*</span></label>
+          <input type="date" name="Planned Arrival Date" required>
+        </div>
+      </div>
+
+      <!-- Medical needs -->
+      <div class="form-group">
+        <label class="lang-en">Health Screening Request or Medical Condition Description <span class="req">*</span></label>
+        <label class="lang-zh">体检需求或病情描述 <span class="req">*</span></label>
+        <textarea name="Medical Needs" placeholder="" required></textarea>
+      </div>
+
+      <!-- Special requirements -->
+      <div class="form-group">
+        <label class="lang-en">Special Requests / Notes (optional)</label>
+        <label class="lang-zh">特殊需求 / 备注（选填）</label>
+        <textarea name="Special Requirements"></textarea>
+      </div>
+
+      <!-- FormSubmit hidden fields -->
+      <input type="hidden" name="_cc" value="zhangjianping@yuanu.com">
+      <input type="hidden" name="_subject" id="emailSubject" value="New Booking Request">
+      <input type="hidden" name="_template" value="table">
+
+      <button type="submit" class="submit-btn" id="submitBtn">
+        <span class="lang-en">Submit &amp; Proceed to Payment</span>
+        <span class="lang-zh">提交并前往付款</span>
+        <span class="arrow">→</span>
+      </button>
+
+      <div class="form-status" id="formStatus"></div>
+    </form>
+
+    <!-- Boundary block -->
+    <div class="boundary-block">
+      <h4 class="lang-en">Service Boundary</h4>
+      <h4 class="lang-zh">服务边界说明</h4>
+      <p class="lang-en">YuanU is a licensed care-coordination service, not a medical institution. All diagnoses, examinations and treatments are provided independently by licensed physicians at partner hospitals. YuanU does not provide medical opinions or guarantee clinical outcomes.</p>
+      <p class="lang-zh">远游是经许可的医疗协调服务公司，非医疗机构。所有诊断、检查与治疗均由合作医院执业医师独立提供。远游不出具医学意见，不就医疗结果做承诺。</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h4><span class="lang-en">YuanU Medical Concierge</span><span class="lang-zh">YuanU Medical Concierge · 远游医疗</span></h4>
+        <p class="lang-en">A service of Beijing YuanU International Travel Co., Ltd., founded 2006.</p>
+        <p class="lang-zh">北京远游国际旅行社有限责任公司旗下品牌，公司成立于 2006 年。</p>
+        <p class="lang-en">YuanU is a <a href="about.html#boundary" class="boundary-link">licensed medical-coordination service company</a>, not a medical institution.</p>
+        <p class="lang-zh">远游是经许可的<a href="about.html#boundary" class="boundary-link">医疗协调服务公司</a>，非医疗机构。</p>
+        <p class="micro lang-en">YuanU is an independent travel / concierge company; we do not provide clinical services and do not speak for any hospital.</p>
+        <p class="micro lang-zh">远游是独立的旅行服务/陪诊公司，不提供临床医疗服务，亦不代表任何医院发言。</p>
+      </div>
+      <div>
+        <h4><span class="lang-en">Navigate</span><span class="lang-zh">导航</span></h4>
+        <ul>
+          <li><a href="index.html"><span class="lang-en">Home</span><span class="lang-zh">首页</span></a></li>
+          <li><a href="about.html"><span class="lang-en">About</span><span class="lang-zh">关于</span></a></li>
+          <li><a href="screening.html"><span class="lang-en">Health Screening</span><span class="lang-zh">健康体检</span></a></li>
+          <li><a href="endoscopy.html"><span class="lang-en">Endoscopy</span><span class="lang-zh">胃肠镜</span></a></li>
+          <li><a href="faq.html"><span class="lang-en">FAQ</span><span class="lang-zh">问答</span></a></li>
+        </ul>
+      </div>
+      <div>
+        <h4><span class="lang-en">Other</span><span class="lang-zh">其他</span></h4>
+        <ul>
+          <li><a href="other-services.html"><span class="lang-en">Other Services</span><span class="lang-zh">其它服务</span></a></li>
+          <li><a href="contact.html"><span class="lang-en">Contact Us</span><span class="lang-zh">联系我们</span></a></li>
+          <li><a href="insurance-direct-billing.html"><span class="lang-en">Insurance Direct Billing</span><span class="lang-zh">保险直付</span></a></li>
+          <li><a href="privacy-policy.html"><span class="lang-en">Privacy Policy</span><span class="lang-zh">隐私政策</span></a></li>
+          <li><a href="terms-of-service.html"><span class="lang-en">Terms of Service</span><span class="lang-zh">服务条款</span></a></li>
+        </ul>
+      </div>
+      <div>
+        <h4><span class="lang-en">Contact</span><span class="lang-zh">联系</span></h4>
+        <p><a href="mailto:contact@yuanu.com">contact@yuanu.com</a></p>
+        <p class="lang-en">Service hours: Mon–Sat 09:00–18:00 CST</p>
+        <p class="lang-zh">服务时间：周一至周六 09:00–18:00（北京时间）</p>
+      </div>
+    </div>
+    <div class="footer-legal">
+      <span class="license">
+        <span class="lang-en">Travel agency license · L-BJ-CJ00262</span>
+        <span class="lang-zh">旅行社经营许可证 · L-BJ-CJ00262</span>
+      </span>
+      <span>© 2026 Beijing YuanU International Travel Co., Ltd. All rights reserved.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Language toggle
+(function () {
+  var buttons = document.querySelectorAll('.lang-toggle button');
+  function setLang(lang) {
+    document.documentElement.setAttribute('data-lang', lang);
+    document.body.setAttribute('data-lang', lang);
+    buttons.forEach(function (b) {
+      b.classList.toggle('active', b.getAttribute('data-set-lang') === lang);
+    });
+    try { localStorage.setItem('yuanu-lang', lang); } catch (e) {}
+  }
+  buttons.forEach(function (b) {
+    b.addEventListener('click', function () { setLang(b.getAttribute('data-set-lang')); });
+  });
+  try {
+    var saved = localStorage.getItem('yuanu-lang');
+    if (saved === 'zh' || saved === 'en') setLang(saved);
+  } catch (e) {}
+})();
+
+// Package configuration
+var PACKAGES = {
+  essential: {
+    name_en: 'Medical Checkup',
+    name_zh: '体检服务费',
+    price: '$499',
+    paypal: 'https://www.paypal.com/ncp/payment/LGT45N6ZGE67A'
+  },
+  specialist: {
+    name_en: 'General Specialist',
+    name_zh: '普通专科',
+    price: '$1,999',
+    paypal: 'https://www.paypal.com/ncp/payment/6J9UJHXDWA44U'
+  },
+  complex: {
+    name_en: 'Complex Specialty & Expert Consultation',
+    name_zh: '复杂专科及专家会诊',
+    price: '$3,999',
+    paypal: 'https://www.paypal.com/ncp/payment/TSD6T8U8AG8BQ'
+  }
+};
+
+// Read package from URL
+var params = new URLSearchParams(window.location.search);
+var pkgKey = params.get('package') || '';
+var pkg = PACKAGES[pkgKey];
+
+if (pkg) {
+  document.getElementById('packageKey').value = pkgKey;
+  document.getElementById('packageName').value = pkg.name_en;
+  document.getElementById('priceUsd').value = pkg.price;
+  document.getElementById('emailSubject').value = 'New Booking: ' + pkg.name_en + ' (' + pkg.price + ')';
+  
+  document.getElementById('pkgNameEn').textContent = pkg.name_en;
+  document.getElementById('pkgNameZh').textContent = pkg.name_zh;
+  document.getElementById('pkgPrice').textContent = pkg.price;
+  document.getElementById('packageInfo').style.display = 'flex';
+} else {
+  document.getElementById('packageInfo').style.display = 'none';
+}
+
+// Form submission
+document.getElementById('bookingForm').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var btn = document.getElementById('submitBtn');
+  var status = document.getElementById('formStatus');
+  btn.disabled = true;
+  status.className = 'form-status';
+  status.style.display = 'none';
+  
+  var formData = new FormData(this);
+  
+  fetch('https://formsubmit.co/ajax/contact@yuanu.com', {
+    method: 'POST',
+    body: formData
+  })
+  .then(function (res) { return res.json(); })
+  .then(function (data) {
+    if (data.success) {
+      status.textContent = 'Submitted! Redirecting to PayPal...';
+      status.className = 'form-status success';
+      setTimeout(function () {
+        if (pkg) {
+          window.location.href = pkg.paypal;
+        } else {
+          window.location.href = 'https://www.paypal.com/ncp/payment/LGT45N6ZGE67A';
+        }
+      }, 1500);
+    } else {
+      status.textContent = 'Submission failed. Please try again.';
+      status.className = 'form-status error';
+      btn.disabled = false;
+    }
+  })
+  .catch(function () {
+    status.textContent = 'Network error. Please try again.';
+    status.className = 'form-status error';
+    btn.disabled = false;
+  });
+});
+</script>
+
+</body>
+</html>
