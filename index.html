@@ -1045,88 +1045,196 @@ body[data-lang="zh"] .site-foot h4 { font-family: var(--serif-zh); font-weight: 
 
 
 <!-- ==========================================================  PRICING TIERS  ========================================================== -->
-<section id="pricing-tiers" class="section section-alt">
-  <div class="container">
-    <h2 class="lang-en">Service Tiers</h2>
-    <h2 class="lang-zh">服务档位</h2>
-    <p class="lang-en" style="text-align: center; max-width: 700px; margin: 0 auto 40px;">YuanU offers three service tiers to match your healthcare needs. All tiers include bilingual coordination, medical record translation, and on-site support. Hospital fees are separate and shown transparently.</p>
-    <p class="lang-zh" style="text-align: center; max-width: 700px; margin: 0 auto 40px;">远游提供三档服务，满足您的医疗需求。所有档位均包含双语协调、病历翻译及现场陪同服务。医院费用另计，公开透明。</p>
-    
-    <div class="pricing-grid">
-      <!-- Tier 1: Medical Checkup -->
-      <div class="pricing-card">
-        <div class="pricing-tier">Medical Checkup</div>
-        <div class="pricing-tier-zh">体检服务费</div>
-        <div class="pricing-price">$499<span class="pricing-per">/ person</span></div>
-        <div class="pricing-price-zh">$499<span class="pricing-per">/ 人</span></div>
-        <ul class="pricing-features">
-          <li class="lang-en">Initial consultation · health screening coordination</li>
-          <li class="lang-zh">初次咨询 · 体检协调</li>
-          <li class="lang-en">Bilingual appointment coordination</li>
-          <li class="lang-zh">双语预约协调</li>
-          <li class="lang-en">Medical record translation (summary)</li>
-          <li class="lang-zh">病历翻译（摘要）</li>
-          <li class="lang-en">On-site interpreter support</li>
-          <li class="lang-zh">现场口译陪同</li>
-        </ul>
-        <a href="booking.html?package=essential" class="btn-primary">Book Now / 立即预约</a>
-      </div>
-      
-      <!-- Tier 2: General Specialist -->
-      <div class="pricing-card pricing-featured">
-        <div class="pricing-badge lang-en">Most Popular</div>
-        <div class="pricing-badge lang-zh">最受欢迎</div>
-        <div class="pricing-tier">General Specialist</div>
-        <div class="pricing-tier-zh">普通专科</div>
-        <div class="pricing-price">$1,999<span class="pricing-per">/ person</span></div>
-        <div class="pricing-price-zh">$1,999<span class="pricing-per">/ 人</span></div>
-        <ul class="pricing-features">
-          <li class="lang-en">Specialist consultation · follow-up care · second opinion</li>
-          <li class="lang-zh">专科会诊 · 复诊随访 · 二次诊疗</li>
-          <li class="lang-en">Comprehensive medical record translation</li>
-          <li class="lang-zh">完整病历翻译</li>
-          <li class="lang-en">Specialist referral coordination</li>
-          <li class="lang-zh">专家转诊协调</li>
-          <li class="lang-en">Insurance pre-authorization support</li>
-          <li class="lang-zh">保险预授权支持</li>
-          <li class="lang-en">Extended on-site accompaniment</li>
-          <li class="lang-zh">延长现场陪同服务</li>
-        </ul>
-        <a href="booking.html?package=specialist" class="btn-primary">Book Now / 立即预约</a>
-      </div>
-      
-      <!-- Tier 3: Complex Specialty & Expert Consultation -->
-      <div class="pricing-card">
-        <div class="pricing-tier">Complex Specialty &amp; Expert Consultation</div>
-        <div class="pricing-tier-zh">复杂专科及专家会诊</div>
-        <div class="pricing-price">$3,999<span class="pricing-per">/ person</span></div>
-        <div class="pricing-price-zh">$3,999<span class="pricing-per">/ 人</span></div>
-        <ul class="pricing-features">
-          <li class="lang-en">MDT consultations · surgical coordination · inpatient support</li>
-          <li class="lang-zh">多学科会诊 · 手术协调 · 住院支持</li>
-          <li class="lang-en">Full medical record translation &amp; delivery</li>
-          <li class="lang-zh">完整病历翻译及送达</li>
-          <li class="lang-en">Multi-hospital coordination</li>
-          <li class="lang-zh">多医院协调</li>
-          <li class="lang-en">Insurance direct-billing liaison</li>
-          <li class="lang-zh">保险直付对接</li>
-          <li class="lang-en">Post-treatment recovery support</li>
-          <li class="lang-zh">诊后康复支持</li>
-          <li class="lang-en">Dedicated coordinator assignment</li>
-          <li class="lang-zh">专属协调员配置</li>
-        </ul>
-        <a href="booking.html?package=complex" class="btn-primary">Book Now / 立即预约</a>
-      </div>
-    </div>
-    
-    <p class="lang-en" style="text-align: center; margin-top: 40px; font-size: 14px; color: var(--muted);">
-      <em>Pricing is confirmed before service begins. Final tier assignment depends on service scope and complexity. Hospital fees are separate from YuanU coordination fees.</em>
+<div class="yu-pricing">
+
+  <!-- ====== PRICING HEADER ====== -->
+  <header class="pricing-header">
+    <h2>Service Tiers</h2>
+    <h2 style="font-size:1.5rem; font-weight:600; color: var(--teal-800); margin-bottom: 0.75rem;">服务档位</h2>
+    <p class="subtitle">
+      YuanU provides structured care coordination across health screening and specialist services. All tiers include bilingual coordination, medical record translation, and on-site support. Hospital fees are separate and shown transparently.<br>
+      远游提供结构化的就医协调服务，覆盖健康体检与专科问诊。所有档位均包含双语协调、病历翻译及现场陪同服务。医院费用另计，公开透明。
     </p>
-    <p class="lang-zh" style="text-align: center; margin-top: 20px; font-size: 14px; color: var(--muted);">
-      <em>具体价格在服务开始前确认。最终档位根据服务范围和复杂程度确定。医院费用与远游协调服务费分开收取。</em>
+  </header>
+
+  <!-- ====== SCREENING TIERS ====== -->
+  <section class="screening-section" aria-labelledby="screening-heading">
+    <h3 id="screening-heading" style="text-align:center; font-size:1.15rem; font-weight:600; color:var(--teal-800); margin-bottom:1.5rem; text-transform:uppercase; letter-spacing:0.06em;">
+      Health Screening Packages · 健康体检套餐
+    </h3>
+    <div class="tiers-grid">
+
+      <!-- BASIC — $699 -->
+      <div class="tier-card">
+        <div class="tier-label">Basic</div>
+        <div class="tier-name-en">Basic Health Screening</div>
+        <div class="tier-name-cn">基础健康筛查全流程协调服务</div>
+        <div class="tier-price">
+          <span class="currency">$</span>
+          <span class="amount">699</span>
+          <span class="unit">USD / person</span>
+        </div>
+        <div class="tier-price-cn">$699 / 人</div>
+        <hr class="tier-divider">
+        <ul class="tier-features">
+          <li><span class="feat-en">Pre-visit needs assessment &amp; health information review</span><span class="feat-cn">前期客户需求与健康资料梳理</span></li>
+          <li><span class="feat-en">Health screening package or customized item coordination</span><span class="feat-cn">体检套餐或个性化项目协调</span></li>
+          <li><span class="feat-en">Screening date, arrival time &amp; reception flow confirmation</span><span class="feat-cn">体检日期、到院时间和接待流程确认</span></li>
+          <li><span class="feat-en">Pre-examination preparation &amp; checklist reminders</span><span class="feat-cn">行前检查准备和注意事项提醒</span></li>
+          <li><span class="feat-en">Remote process support via WeChat or phone on examination day</span><span class="feat-cn">检查当天微信或电话远程流程保障</span></li>
+          <li><span class="feat-en">Official report collection &amp; electronic archiving</span><span class="feat-cn">正式报告收集与电子归档</span></li>
+          <li><span class="feat-en">One complimentary rescheduling</span><span class="feat-cn">一次免费改期</span></li>
+        </ul>
+        <a href="/booking.html?tier=basic" class="tier-cta">Book Now / 立即预约</a>
+      </div>
+
+      <!-- GI — $1,799 (FEATURED) -->
+      <div class="tier-card featured">
+        <div class="tier-label">GI</div>
+        <div class="tier-name-en">Screening + Gastrointestinal Endoscopy</div>
+        <div class="tier-name-cn">健康筛查＋胃肠镜全流程协调服务</div>
+        <div class="tier-price">
+          <span class="currency">$</span>
+          <span class="amount">1,799</span>
+          <span class="unit">USD / person</span>
+        </div>
+        <div class="tier-price-cn">$1,799 / 人</div>
+        <hr class="tier-divider">
+        <ul class="tier-features">
+          <li><span class="feat-en">Endoscopy-specific documentation &amp; medication checklist</span><span class="feat-cn">胃肠镜专项资料和用药清单整理</span></li>
+          <li><span class="feat-en">Pre-procedure testing &amp; anesthesia assessment coordination</span><span class="feat-cn">术前检查及麻醉评估衔接</span></li>
+          <li><span class="feat-en">Bowel prep timeline &amp; key milestone reminders</span><span class="feat-cn">清肠时间表和关键节点提醒</span></li>
+          <li><span class="feat-en">Standard two-day examination pathway arrangement</span><span class="feat-cn">标准两日检查路径安排</span></li>
+          <li><span class="feat-en">Check-in, medication pickup, waiting &amp; flow transitions on examination day</span><span class="feat-cn">检查当天的报到、取药、候诊和流程转换</span></li>
+          <li><span class="feat-en">Accompaniment during anesthesia recovery</span><span class="feat-cn">麻醉恢复期间陪同</span></li>
+          <li><span class="feat-en">Return transfer &amp; safe handover after hospital discharge approval</span><span class="feat-cn">医院允许离院后的返程护送与安全交接</span></li>
+          <li><span class="feat-en">Biopsy or minor polyp same-session procedure coordination</span><span class="feat-cn">活检或小息肉同次处理的流程衔接</span></li>
+          <li><span class="feat-en">Pathology report tracking &amp; one round of result review coordination</span><span class="feat-cn">病理报告追踪和一次结果复核衔接</span></li>
+        </ul>
+        <a href="/booking.html?tier=gi" class="tier-cta">Book Now / 立即预约</a>
+      </div>
+
+      <!-- VIP — $2,999 -->
+      <div class="tier-card">
+        <div class="tier-label">VIP</div>
+        <div class="tier-name-en">VIP Customized Health Screening</div>
+        <div class="tier-name-cn">VIP 定制化健康筛查托管服务</div>
+        <div class="tier-price">
+          <span class="currency">$</span>
+          <span class="amount">2,999</span>
+          <span class="unit">USD / person</span>
+        </div>
+        <div class="tier-price-cn">$2,999 / 人</div>
+        <hr class="tier-divider">
+        <ul class="tier-features">
+          <li><span class="feat-en">One dedicated medical coordinator</span><span class="feat-cn">一名专属医疗协调员</span></li>
+          <li><span class="feat-en">In-depth health information compilation</span><span class="feat-cn">深度健康资料整理</span></li>
+          <li><span class="feat-en">Customized multi-item combination &amp; overall scheduling</span><span class="feat-cn">个性化多项目组合与整体排期</span></li>
+          <li><span class="feat-en">Up to 3 medical service days</span><span class="feat-cn">最多 3 个医疗服务日</span></li>
+          <li><span class="feat-en">Up to 8 hours per service day</span><span class="feat-cn">每个服务日不超过 8 小时</span></li>
+          <li><span class="feat-en">Hospital round-trip &amp; necessary transfers within agreed itinerary</span><span class="feat-cn">约定医疗行程范围内的医院往返和必要转场车辆</span></li>
+          <li><span class="feat-en">One overall itinerary adjustment</span><span class="feat-cn">一次整体行程调整</span></li>
+          <li><span class="feat-en">Unified archiving of reports, pathology &amp; imaging</span><span class="feat-cn">报告、病理和影像资料统一归档</span></li>
+          <li><span class="feat-en">One licensed-physician comprehensive result review coordination</span><span class="feat-cn">一次执业医生综合结果复核衔接</span></li>
+          <li><span class="feat-en">Report &amp; pathology follow-up period: 30 days</span><span class="feat-cn">报告和病理追踪期 30 天</span></li>
+        </ul>
+        <a href="/booking.html?tier=vip" class="tier-cta">Book Now / 立即预约</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ====== SERVICE FEE TIERS ====== -->
+  <section class="service-fee-section" aria-labelledby="fee-heading">
+    <div class="service-fee-header">
+      <h3 id="fee-heading">Specialist Consultation Service Fees</h3>
+      <h3 style="font-size:1.25rem; font-weight:600; color:var(--teal-800); margin-bottom:0.75rem;">专科问诊服务费档位</h3>
+      <p>
+        Beyond health screening, specialist consultation service fees are tiered based on case complexity, urgency, and expert availability. Select the tier that matches your situation.<br>
+        除健康体检外，专科问诊服务费根据病情复杂程度、时间紧急程度及预约专家情况分级。请根据您的实际情况选择对应档位。
+      </p>
+    </div>
+
+    <div class="fee-grid">
+
+      <!-- Service Fee A — $999 -->
+      <div class="fee-card">
+        <div class="fee-label">服务费 A</div>
+        <div class="fee-name">Service Fee A</div>
+        <div class="fee-amount"><span class="currency">$</span>999<span class="unit"> / person · 人</span></div>
+        <a href="/booking.html?tier=service_a" class="fee-cta">Select / 选择</a>
+      </div>
+
+      <!-- Service Fee B — $1,499 -->
+      <div class="fee-card">
+        <div class="fee-label">服务费 B</div>
+        <div class="fee-name">Service Fee B</div>
+        <div class="fee-amount"><span class="currency">$</span>1,499<span class="unit"> / person · 人</span></div>
+        <a href="/booking.html?tier=service_b" class="fee-cta">Select / 选择</a>
+      </div>
+
+      <!-- Service Fee C — $1,999 -->
+      <div class="fee-card">
+        <div class="fee-label">服务费 C</div>
+        <div class="fee-name">Service Fee C</div>
+        <div class="fee-amount"><span class="currency">$</span>1,999<span class="unit"> / person · 人</span></div>
+        <a href="/booking.html?tier=service_c" class="fee-cta">Select / 选择</a>
+      </div>
+
+      <!-- Service Fee D — $2,499 -->
+      <div class="fee-card">
+        <div class="fee-label">服务费 D</div>
+        <div class="fee-name">Service Fee D</div>
+        <div class="fee-amount"><span class="currency">$</span>2,499<span class="unit"> / person · 人</span></div>
+        <a href="/booking.html?tier=service_d" class="fee-cta">Select / 选择</a>
+      </div>
+
+      <!-- Service Fee E — $2,999 -->
+      <div class="fee-card">
+        <div class="fee-label">服务费 E</div>
+        <div class="fee-name">Service Fee E</div>
+        <div class="fee-amount"><span class="currency">$</span>2,999<span class="unit"> / person · 人</span></div>
+        <a href="/booking.html?tier=service_e" class="fee-cta">Select / 选择</a>
+      </div>
+
+      <!-- Service Fee F — $3,999 -->
+      <div class="fee-card">
+        <div class="fee-label">服务费 F</div>
+        <div class="fee-name">Service Fee F</div>
+        <div class="fee-amount"><span class="currency">$</span>3,999<span class="unit"> / person · 人</span></div>
+        <a href="/booking.html?tier=service_f" class="fee-cta">Select / 选择</a>
+      </div>
+
+      <!-- Service Fee G — $5,999 -->
+      <div class="fee-card">
+        <div class="fee-label">服务费 G</div>
+        <div class="fee-name">Service Fee G</div>
+        <div class="fee-amount"><span class="currency">$</span>5,999<span class="unit"> / person · 人</span></div>
+        <a href="/booking.html?tier=service_g" class="fee-cta">Select / 选择</a>
+      </div>
+
+      <!-- VIP Service Fee — $8,999 -->
+      <div class="fee-card vip-tier">
+        <div class="fee-label" style="color: var(--gold-dark);">VIP 服务费</div>
+        <div class="fee-name">VIP Service Fee</div>
+        <div class="fee-amount"><span class="currency">$</span>8,999<span class="unit"> / person · 人</span></div>
+        <a href="/booking.html?tier=vip_service" class="fee-cta">Select / 选择</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ====== FOOTER NOTE ====== -->
+  <div class="pricing-note">
+    <p>
+      All fees are confirmed before service begins. Final tier assignment depends on service scope and complexity.<br>
+      Hospital fees are separate from YuanU coordination fees and are charged transparently by the hospital.<br><br>
+      所有费用在服务开始前确认，最终档位根据服务范围和复杂程度确定。<br>
+      医院费用与远游协调服务费分开收取，由医院透明计费。
     </p>
   </div>
-</section>
+
+</div>
 
 <!-- ==========================================================  TESTIMONIALS  ========================================================== -->
 <section id="testimonials-entry" class="section section-alt">

@@ -99,3 +99,90 @@ main.page { min-height: 60vh; }
   background: var(--bg-quote); border-left: 4px solid var(--brand-gold);
   padding: 1em 1.5em; margin: 1.5em 0; font-size: .95em; color: #4b5563;
 }
+
+
+  :root {
+    --teal-900: #134E4A;
+    --teal-800: #1a6b66;
+    --teal-700: #1f8a83;
+    --gold: #C9A96E;
+    --gold-dark: #a8894e;
+    --gold-light: #f5edd6;
+    --bg: #FAFAF7;
+    --card-bg: #FFFFFF;
+    --text-primary: #1a1a1a;
+    --text-secondary: #5a6368;
+    --text-muted: #8a9499;
+    --border: #e5e7eb;
+    --radius: 12px;
+    --radius-sm: 8px;
+    --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+    --shadow-lg: 0 10px 30px rgba(0,0,0,0.08), 0 4px 12px rgba(0,0,0,0.04);
+  }
+  .yu-pricing *, .yu-pricing *::before, .yu-pricing *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  .yu-pricing { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; background: var(--bg); color: var(--text-primary); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+
+  .yu-pricing .pricing-header { text-align: center; padding: 4rem 1.5rem 2rem; max-width: 800px; margin: 0 auto; }
+  .yu-pricing .pricing-header h2 { font-size: 2.25rem; font-weight: 700; color: var(--teal-900); margin-bottom: 0.5rem; }
+  .yu-pricing .pricing-header .subtitle { font-size: 1.125rem; color: var(--text-secondary); max-width: 640px; margin: 0 auto; }
+
+  .yu-pricing .screening-section { padding: 1.5rem 1.5rem 4rem; max-width: 1280px; margin: 0 auto; }
+  .yu-pricing .tiers-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; align-items: start; }
+
+  .yu-pricing .tier-card { background: var(--card-bg); border: 1.5px solid var(--border); border-radius: var(--radius); padding: 2rem 1.75rem; position: relative; transition: box-shadow 0.25s ease, transform 0.25s ease; }
+  .yu-pricing .tier-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-2px); }
+  .yu-pricing .tier-card.featured { border-color: var(--gold); border-width: 2px; box-shadow: 0 4px 20px rgba(201, 169, 110, 0.15); }
+  .yu-pricing .tier-card.featured::before { content: "Most Popular · 最受欢迎"; position: absolute; top: -13px; left: 50%; transform: translateX(-50%); background: var(--gold); color: #fff; font-size: 0.8rem; font-weight: 600; padding: 3px 16px; border-radius: 20px; white-space: nowrap; letter-spacing: 0.02em; }
+
+  .yu-pricing .tier-label { font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--teal-700); margin-bottom: 0.35rem; }
+  .yu-pricing .tier-name-en { font-size: 1.5rem; font-weight: 700; color: var(--teal-900); line-height: 1.25; margin-bottom: 0.15rem; }
+  .yu-pricing .tier-name-cn { font-size: 0.95rem; color: var(--text-secondary); margin-bottom: 1.25rem; }
+  .yu-pricing .tier-price { display: flex; align-items: baseline; gap: 0.25rem; margin-bottom: 0.25rem; }
+  .yu-pricing .tier-price .amount { font-size: 2.75rem; font-weight: 700; color: var(--gold-dark); line-height: 1; }
+  .yu-pricing .tier-price .currency { font-size: 1.25rem; font-weight: 700; color: var(--gold-dark); }
+  .yu-pricing .tier-price .unit { font-size: 0.95rem; color: var(--text-muted); margin-left: 0.25rem; }
+  .yu-pricing .tier-price-cn { font-size: 1.05rem; color: var(--text-secondary); margin-bottom: 1.5rem; font-weight: 500; }
+  .yu-pricing .tier-divider { border: none; border-top: 1px solid var(--border); margin-bottom: 1.25rem; }
+  .yu-pricing .tier-features { list-style: none; display: flex; flex-direction: column; gap: 0.7rem; }
+  .yu-pricing .tier-features li { font-size: 0.92rem; color: var(--text-primary); line-height: 1.55; padding-left: 1.6rem; position: relative; }
+  .yu-pricing .tier-features li::before { content: ""; position: absolute; left: 0; top: 0.45rem; width: 16px; height: 16px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none'%3E%3Ccircle cx='8' cy='8' r='8' fill='%23134E4A' opacity='0.1'/%3E%3Cpath d='M5 8l2.2 2.2L11 6.4' stroke='%23134E4A' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center/contain; }
+  .yu-pricing .tier-features li .feat-en { display: block; color: var(--text-primary); }
+  .yu-pricing .tier-features li .feat-cn { display: block; color: var(--text-muted); font-size: 0.85rem; margin-top: 0.1rem; }
+  .yu-pricing .tier-cta { display: inline-block; margin-top: 1.5rem; padding: 0.7rem 1.75rem; background: var(--teal-900); color: #fff; font-size: 0.95rem; font-weight: 600; text-decoration: none; border-radius: var(--radius-sm); transition: background 0.2s ease; border: none; cursor: pointer; }
+  .yu-pricing .tier-cta:hover { background: var(--teal-800); }
+
+  .yu-pricing .service-fee-section { padding: 0 1.5rem 5rem; max-width: 1280px; margin: 0 auto; }
+  .yu-pricing .service-fee-header { text-align: center; margin-bottom: 2.5rem; }
+  .yu-pricing .service-fee-header h3 { font-size: 1.75rem; font-weight: 700; color: var(--teal-900); margin-bottom: 0.5rem; }
+  .yu-pricing .service-fee-header p { font-size: 1rem; color: var(--text-secondary); max-width: 700px; margin: 0 auto; }
+  .yu-pricing .fee-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+  .yu-pricing .fee-card { background: var(--card-bg); border: 1.5px solid var(--border); border-radius: var(--radius-sm); padding: 1.5rem; text-align: center; transition: box-shadow 0.2s ease, border-color 0.2s ease; display: flex; flex-direction: column; align-items: center; }
+  .yu-pricing .fee-card:hover { box-shadow: var(--shadow); border-color: var(--teal-700); }
+  .yu-pricing .fee-card.vip-tier { border-color: var(--gold); background: linear-gradient(135deg, #fff 0%, var(--gold-light) 100%); }
+  .yu-pricing .fee-card.vip-tier:hover { box-shadow: 0 4px 16px rgba(201, 169, 110, 0.2); }
+  .yu-pricing .fee-label { font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--teal-700); margin-bottom: 0.35rem; }
+  .yu-pricing .fee-name { font-size: 1.05rem; font-weight: 700; color: var(--teal-900); margin-bottom: 0.5rem; line-height: 1.4; }
+  .yu-pricing .fee-amount { font-size: 1.75rem; font-weight: 700; color: var(--gold-dark); margin-bottom: 1rem; }
+  .yu-pricing .fee-amount .currency { font-size: 0.95rem; font-weight: 600; }
+  .yu-pricing .fee-amount .unit { font-size: 0.85rem; color: var(--text-muted); font-weight: 400; }
+  .yu-pricing .fee-cta { display: inline-block; padding: 0.5rem 1.25rem; background: transparent; color: var(--teal-900); font-size: 0.85rem; font-weight: 600; text-decoration: none; border: 1.5px solid var(--teal-900); border-radius: var(--radius-sm); transition: all 0.2s ease; margin-top: auto; }
+  .yu-pricing .fee-cta:hover { background: var(--teal-900); color: #fff; }
+  .yu-pricing .vip-tier .fee-cta { border-color: var(--gold-dark); color: var(--gold-dark); }
+  .yu-pricing .vip-tier .fee-cta:hover { background: var(--gold-dark); color: #fff; }
+
+  .yu-pricing .pricing-note { text-align: center; padding: 2rem 1.5rem 4rem; max-width: 700px; margin: 0 auto; }
+  .yu-pricing .pricing-note p { font-size: 0.9rem; color: var(--text-muted); font-style: italic; line-height: 1.7; }
+
+  @media (max-width: 1024px) {
+    .yu-pricing .tiers-grid { grid-template-columns: 1fr; max-width: 520px; margin: 0 auto; }
+    .yu-pricing .tier-card.featured { order: -1; }
+    .yu-pricing .fee-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 600px) {
+    .yu-pricing .pricing-header h2 { font-size: 1.75rem; }
+    .yu-pricing .tier-name-en { font-size: 1.25rem; }
+    .yu-pricing .tier-price .amount { font-size: 2.25rem; }
+    .yu-pricing .tier-card { padding: 1.5rem 1.25rem; }
+    .yu-pricing .fee-grid { grid-template-columns: repeat(2, 1fr); gap: 0.75rem; }
+    .yu-pricing .fee-card { padding: 1.25rem 1rem; }
+  }

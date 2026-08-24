@@ -1,0 +1,284 @@
+<!--
+  YuanU Medical Concierge — Service Pricing Section v3
+  替换首页旧三档收费区块（$499 / $1,999 / $3,999）
+  PayPal Payment Links 已对接，2026-08-22 生成
+  配色：teal-900 #134E4A / gold #C9A96E
+-->
+<style>
+  :root {
+    --teal-900: #134E4A;
+    --teal-800: #1a6b66;
+    --teal-700: #1f8a83;
+    --gold: #C9A96E;
+    --gold-dark: #a8894e;
+    --gold-light: #f5edd6;
+    --bg: #FAFAF7;
+    --card-bg: #FFFFFF;
+    --text-primary: #1a1a1a;
+    --text-secondary: #5a6368;
+    --text-muted: #8a9499;
+    --border: #e5e7eb;
+    --radius: 12px;
+    --radius-sm: 8px;
+    --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+    --shadow-lg: 0 10px 30px rgba(0,0,0,0.08), 0 4px 12px rgba(0,0,0,0.04);
+  }
+  .yu-pricing *, .yu-pricing *::before, .yu-pricing *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  .yu-pricing { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; background: var(--bg); color: var(--text-primary); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+
+  .yu-pricing .pricing-header { text-align: center; padding: 4rem 1.5rem 2rem; max-width: 800px; margin: 0 auto; }
+  .yu-pricing .pricing-header h2 { font-size: 2.25rem; font-weight: 700; color: var(--teal-900); margin-bottom: 0.5rem; }
+  .yu-pricing .pricing-header .subtitle { font-size: 1.125rem; color: var(--text-secondary); max-width: 640px; margin: 0 auto; }
+
+  .yu-pricing .screening-section { padding: 1.5rem 1.5rem 4rem; max-width: 1280px; margin: 0 auto; }
+  .yu-pricing .tiers-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; align-items: start; }
+
+  .yu-pricing .tier-card { background: var(--card-bg); border: 1.5px solid var(--border); border-radius: var(--radius); padding: 2rem 1.75rem; position: relative; transition: box-shadow 0.25s ease, transform 0.25s ease; }
+  .yu-pricing .tier-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-2px); }
+  .yu-pricing .tier-card.featured { border-color: var(--gold); border-width: 2px; box-shadow: 0 4px 20px rgba(201, 169, 110, 0.15); }
+  .yu-pricing .tier-card.featured::before { content: "Most Popular · 最受欢迎"; position: absolute; top: -13px; left: 50%; transform: translateX(-50%); background: var(--gold); color: #fff; font-size: 0.8rem; font-weight: 600; padding: 3px 16px; border-radius: 20px; white-space: nowrap; letter-spacing: 0.02em; }
+
+  .yu-pricing .tier-label { font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--teal-700); margin-bottom: 0.35rem; }
+  .yu-pricing .tier-name-en { font-size: 1.5rem; font-weight: 700; color: var(--teal-900); line-height: 1.25; margin-bottom: 0.15rem; }
+  .yu-pricing .tier-name-cn { font-size: 0.95rem; color: var(--text-secondary); margin-bottom: 1.25rem; }
+  .yu-pricing .tier-price { display: flex; align-items: baseline; gap: 0.25rem; margin-bottom: 0.25rem; }
+  .yu-pricing .tier-price .amount { font-size: 2.75rem; font-weight: 700; color: var(--gold-dark); line-height: 1; }
+  .yu-pricing .tier-price .currency { font-size: 1.25rem; font-weight: 700; color: var(--gold-dark); }
+  .yu-pricing .tier-price .unit { font-size: 0.95rem; color: var(--text-muted); margin-left: 0.25rem; }
+  .yu-pricing .tier-price-cn { font-size: 1.05rem; color: var(--text-secondary); margin-bottom: 1.5rem; font-weight: 500; }
+  .yu-pricing .tier-divider { border: none; border-top: 1px solid var(--border); margin-bottom: 1.25rem; }
+  .yu-pricing .tier-features { list-style: none; display: flex; flex-direction: column; gap: 0.7rem; }
+  .yu-pricing .tier-features li { font-size: 0.92rem; color: var(--text-primary); line-height: 1.55; padding-left: 1.6rem; position: relative; }
+  .yu-pricing .tier-features li::before { content: ""; position: absolute; left: 0; top: 0.45rem; width: 16px; height: 16px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none'%3E%3Ccircle cx='8' cy='8' r='8' fill='%23134E4A' opacity='0.1'/%3E%3Cpath d='M5 8l2.2 2.2L11 6.4' stroke='%23134E4A' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center/contain; }
+  .yu-pricing .tier-features li .feat-en { display: block; color: var(--text-primary); }
+  .yu-pricing .tier-features li .feat-cn { display: block; color: var(--text-muted); font-size: 0.85rem; margin-top: 0.1rem; }
+  .yu-pricing .tier-cta { display: inline-block; margin-top: 1.5rem; padding: 0.7rem 1.75rem; background: var(--teal-900); color: #fff; font-size: 0.95rem; font-weight: 600; text-decoration: none; border-radius: var(--radius-sm); transition: background 0.2s ease; border: none; cursor: pointer; }
+  .yu-pricing .tier-cta:hover { background: var(--teal-800); }
+
+  .yu-pricing .service-fee-section { padding: 0 1.5rem 5rem; max-width: 1280px; margin: 0 auto; }
+  .yu-pricing .service-fee-header { text-align: center; margin-bottom: 2.5rem; }
+  .yu-pricing .service-fee-header h3 { font-size: 1.75rem; font-weight: 700; color: var(--teal-900); margin-bottom: 0.5rem; }
+  .yu-pricing .service-fee-header p { font-size: 1rem; color: var(--text-secondary); max-width: 700px; margin: 0 auto; }
+  .yu-pricing .fee-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+  .yu-pricing .fee-card { background: var(--card-bg); border: 1.5px solid var(--border); border-radius: var(--radius-sm); padding: 1.5rem; text-align: center; transition: box-shadow 0.2s ease, border-color 0.2s ease; display: flex; flex-direction: column; align-items: center; }
+  .yu-pricing .fee-card:hover { box-shadow: var(--shadow); border-color: var(--teal-700); }
+  .yu-pricing .fee-card.vip-tier { border-color: var(--gold); background: linear-gradient(135deg, #fff 0%, var(--gold-light) 100%); }
+  .yu-pricing .fee-card.vip-tier:hover { box-shadow: 0 4px 16px rgba(201, 169, 110, 0.2); }
+  .yu-pricing .fee-label { font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--teal-700); margin-bottom: 0.35rem; }
+  .yu-pricing .fee-name { font-size: 1.05rem; font-weight: 700; color: var(--teal-900); margin-bottom: 0.5rem; line-height: 1.4; }
+  .yu-pricing .fee-amount { font-size: 1.75rem; font-weight: 700; color: var(--gold-dark); margin-bottom: 1rem; }
+  .yu-pricing .fee-amount .currency { font-size: 0.95rem; font-weight: 600; }
+  .yu-pricing .fee-amount .unit { font-size: 0.85rem; color: var(--text-muted); font-weight: 400; }
+  .yu-pricing .fee-cta { display: inline-block; padding: 0.5rem 1.25rem; background: transparent; color: var(--teal-900); font-size: 0.85rem; font-weight: 600; text-decoration: none; border: 1.5px solid var(--teal-900); border-radius: var(--radius-sm); transition: all 0.2s ease; margin-top: auto; }
+  .yu-pricing .fee-cta:hover { background: var(--teal-900); color: #fff; }
+  .yu-pricing .vip-tier .fee-cta { border-color: var(--gold-dark); color: var(--gold-dark); }
+  .yu-pricing .vip-tier .fee-cta:hover { background: var(--gold-dark); color: #fff; }
+
+  .yu-pricing .pricing-note { text-align: center; padding: 2rem 1.5rem 4rem; max-width: 700px; margin: 0 auto; }
+  .yu-pricing .pricing-note p { font-size: 0.9rem; color: var(--text-muted); font-style: italic; line-height: 1.7; }
+
+  @media (max-width: 1024px) {
+    .yu-pricing .tiers-grid { grid-template-columns: 1fr; max-width: 520px; margin: 0 auto; }
+    .yu-pricing .tier-card.featured { order: -1; }
+    .yu-pricing .fee-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 600px) {
+    .yu-pricing .pricing-header h2 { font-size: 1.75rem; }
+    .yu-pricing .tier-name-en { font-size: 1.25rem; }
+    .yu-pricing .tier-price .amount { font-size: 2.25rem; }
+    .yu-pricing .tier-card { padding: 1.5rem 1.25rem; }
+    .yu-pricing .fee-grid { grid-template-columns: repeat(2, 1fr); gap: 0.75rem; }
+    .yu-pricing .fee-card { padding: 1.25rem 1rem; }
+  }
+</style>
+
+<div class="yu-pricing">
+
+  <!-- ====== PRICING HEADER ====== -->
+  <header class="pricing-header">
+    <h2>Service Tiers</h2>
+    <h2 style="font-size:1.5rem; font-weight:600; color: var(--teal-800); margin-bottom: 0.75rem;">服务档位</h2>
+    <p class="subtitle">
+      YuanU provides structured care coordination across health screening and specialist services. All tiers include bilingual coordination, medical record translation, and on-site support. Hospital fees are separate and shown transparently.<br>
+      远游提供结构化的就医协调服务，覆盖健康体检与专科问诊。所有档位均包含双语协调、病历翻译及现场陪同服务。医院费用另计，公开透明。
+    </p>
+  </header>
+
+  <!-- ====== SCREENING TIERS ====== -->
+  <section class="screening-section" aria-labelledby="screening-heading">
+    <h3 id="screening-heading" style="text-align:center; font-size:1.15rem; font-weight:600; color:var(--teal-800); margin-bottom:1.5rem; text-transform:uppercase; letter-spacing:0.06em;">
+      Health Screening Packages · 健康体检套餐
+    </h3>
+    <div class="tiers-grid">
+
+      <!-- BASIC — $699 -->
+      <div class="tier-card">
+        <div class="tier-label">Basic</div>
+        <div class="tier-name-en">Basic Health Screening</div>
+        <div class="tier-name-cn">基础健康筛查全流程协调服务</div>
+        <div class="tier-price">
+          <span class="currency">$</span>
+          <span class="amount">699</span>
+          <span class="unit">USD / person</span>
+        </div>
+        <div class="tier-price-cn">$699 / 人</div>
+        <hr class="tier-divider">
+        <ul class="tier-features">
+          <li><span class="feat-en">Pre-visit needs assessment &amp; health information review</span><span class="feat-cn">前期客户需求与健康资料梳理</span></li>
+          <li><span class="feat-en">Health screening package or customized item coordination</span><span class="feat-cn">体检套餐或个性化项目协调</span></li>
+          <li><span class="feat-en">Screening date, arrival time &amp; reception flow confirmation</span><span class="feat-cn">体检日期、到院时间和接待流程确认</span></li>
+          <li><span class="feat-en">Pre-examination preparation &amp; checklist reminders</span><span class="feat-cn">行前检查准备和注意事项提醒</span></li>
+          <li><span class="feat-en">Remote process support via WeChat or phone on examination day</span><span class="feat-cn">检查当天微信或电话远程流程保障</span></li>
+          <li><span class="feat-en">Official report collection &amp; electronic archiving</span><span class="feat-cn">正式报告收集与电子归档</span></li>
+          <li><span class="feat-en">One complimentary rescheduling</span><span class="feat-cn">一次免费改期</span></li>
+        </ul>
+        <a href="/booking.html?tier=basic" class="tier-cta">Book Now / 立即预约</a>
+      </div>
+
+      <!-- GI — $1,799 (FEATURED) -->
+      <div class="tier-card featured">
+        <div class="tier-label">GI</div>
+        <div class="tier-name-en">Screening + Gastrointestinal Endoscopy</div>
+        <div class="tier-name-cn">健康筛查＋胃肠镜全流程协调服务</div>
+        <div class="tier-price">
+          <span class="currency">$</span>
+          <span class="amount">1,799</span>
+          <span class="unit">USD / person</span>
+        </div>
+        <div class="tier-price-cn">$1,799 / 人</div>
+        <hr class="tier-divider">
+        <ul class="tier-features">
+          <li><span class="feat-en">Endoscopy-specific documentation &amp; medication checklist</span><span class="feat-cn">胃肠镜专项资料和用药清单整理</span></li>
+          <li><span class="feat-en">Pre-procedure testing &amp; anesthesia assessment coordination</span><span class="feat-cn">术前检查及麻醉评估衔接</span></li>
+          <li><span class="feat-en">Bowel prep timeline &amp; key milestone reminders</span><span class="feat-cn">清肠时间表和关键节点提醒</span></li>
+          <li><span class="feat-en">Standard two-day examination pathway arrangement</span><span class="feat-cn">标准两日检查路径安排</span></li>
+          <li><span class="feat-en">Check-in, medication pickup, waiting &amp; flow transitions on examination day</span><span class="feat-cn">检查当天的报到、取药、候诊和流程转换</span></li>
+          <li><span class="feat-en">Accompaniment during anesthesia recovery</span><span class="feat-cn">麻醉恢复期间陪同</span></li>
+          <li><span class="feat-en">Return transfer &amp; safe handover after hospital discharge approval</span><span class="feat-cn">医院允许离院后的返程护送与安全交接</span></li>
+          <li><span class="feat-en">Biopsy or minor polyp same-session procedure coordination</span><span class="feat-cn">活检或小息肉同次处理的流程衔接</span></li>
+          <li><span class="feat-en">Pathology report tracking &amp; one round of result review coordination</span><span class="feat-cn">病理报告追踪和一次结果复核衔接</span></li>
+        </ul>
+        <a href="/booking.html?tier=gi" class="tier-cta">Book Now / 立即预约</a>
+      </div>
+
+      <!-- VIP — $2,999 -->
+      <div class="tier-card">
+        <div class="tier-label">VIP</div>
+        <div class="tier-name-en">VIP Customized Health Screening</div>
+        <div class="tier-name-cn">VIP 定制化健康筛查托管服务</div>
+        <div class="tier-price">
+          <span class="currency">$</span>
+          <span class="amount">2,999</span>
+          <span class="unit">USD / person</span>
+        </div>
+        <div class="tier-price-cn">$2,999 / 人</div>
+        <hr class="tier-divider">
+        <ul class="tier-features">
+          <li><span class="feat-en">One dedicated medical coordinator</span><span class="feat-cn">一名专属医疗协调员</span></li>
+          <li><span class="feat-en">In-depth health information compilation</span><span class="feat-cn">深度健康资料整理</span></li>
+          <li><span class="feat-en">Customized multi-item combination &amp; overall scheduling</span><span class="feat-cn">个性化多项目组合与整体排期</span></li>
+          <li><span class="feat-en">Up to 3 medical service days</span><span class="feat-cn">最多 3 个医疗服务日</span></li>
+          <li><span class="feat-en">Up to 8 hours per service day</span><span class="feat-cn">每个服务日不超过 8 小时</span></li>
+          <li><span class="feat-en">Hospital round-trip &amp; necessary transfers within agreed itinerary</span><span class="feat-cn">约定医疗行程范围内的医院往返和必要转场车辆</span></li>
+          <li><span class="feat-en">One overall itinerary adjustment</span><span class="feat-cn">一次整体行程调整</span></li>
+          <li><span class="feat-en">Unified archiving of reports, pathology &amp; imaging</span><span class="feat-cn">报告、病理和影像资料统一归档</span></li>
+          <li><span class="feat-en">One licensed-physician comprehensive result review coordination</span><span class="feat-cn">一次执业医生综合结果复核衔接</span></li>
+          <li><span class="feat-en">Report &amp; pathology follow-up period: 30 days</span><span class="feat-cn">报告和病理追踪期 30 天</span></li>
+        </ul>
+        <a href="/booking.html?tier=vip" class="tier-cta">Book Now / 立即预约</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ====== SERVICE FEE TIERS ====== -->
+  <section class="service-fee-section" aria-labelledby="fee-heading">
+    <div class="service-fee-header">
+      <h3 id="fee-heading">Specialist Consultation Service Fees</h3>
+      <h3 style="font-size:1.25rem; font-weight:600; color:var(--teal-800); margin-bottom:0.75rem;">专科问诊服务费档位</h3>
+      <p>
+        Beyond health screening, specialist consultation service fees are tiered based on case complexity, urgency, and expert availability. Select the tier that matches your situation.<br>
+        除健康体检外，专科问诊服务费根据病情复杂程度、时间紧急程度及预约专家情况分级。请根据您的实际情况选择对应档位。
+      </p>
+    </div>
+
+    <div class="fee-grid">
+
+      <!-- Service Fee A — $999 -->
+      <div class="fee-card">
+        <div class="fee-label">服务费 A</div>
+        <div class="fee-name">Service Fee A</div>
+        <div class="fee-amount"><span class="currency">$</span>999<span class="unit"> / person · 人</span></div>
+        <a href="/booking.html?tier=service_a" class="fee-cta">Select / 选择</a>
+      </div>
+
+      <!-- Service Fee B — $1,499 -->
+      <div class="fee-card">
+        <div class="fee-label">服务费 B</div>
+        <div class="fee-name">Service Fee B</div>
+        <div class="fee-amount"><span class="currency">$</span>1,499<span class="unit"> / person · 人</span></div>
+        <a href="/booking.html?tier=service_b" class="fee-cta">Select / 选择</a>
+      </div>
+
+      <!-- Service Fee C — $1,999 -->
+      <div class="fee-card">
+        <div class="fee-label">服务费 C</div>
+        <div class="fee-name">Service Fee C</div>
+        <div class="fee-amount"><span class="currency">$</span>1,999<span class="unit"> / person · 人</span></div>
+        <a href="/booking.html?tier=service_c" class="fee-cta">Select / 选择</a>
+      </div>
+
+      <!-- Service Fee D — $2,499 -->
+      <div class="fee-card">
+        <div class="fee-label">服务费 D</div>
+        <div class="fee-name">Service Fee D</div>
+        <div class="fee-amount"><span class="currency">$</span>2,499<span class="unit"> / person · 人</span></div>
+        <a href="/booking.html?tier=service_d" class="fee-cta">Select / 选择</a>
+      </div>
+
+      <!-- Service Fee E — $2,999 -->
+      <div class="fee-card">
+        <div class="fee-label">服务费 E</div>
+        <div class="fee-name">Service Fee E</div>
+        <div class="fee-amount"><span class="currency">$</span>2,999<span class="unit"> / person · 人</span></div>
+        <a href="/booking.html?tier=service_e" class="fee-cta">Select / 选择</a>
+      </div>
+
+      <!-- Service Fee F — $3,999 -->
+      <div class="fee-card">
+        <div class="fee-label">服务费 F</div>
+        <div class="fee-name">Service Fee F</div>
+        <div class="fee-amount"><span class="currency">$</span>3,999<span class="unit"> / person · 人</span></div>
+        <a href="/booking.html?tier=service_f" class="fee-cta">Select / 选择</a>
+      </div>
+
+      <!-- Service Fee G — $5,999 -->
+      <div class="fee-card">
+        <div class="fee-label">服务费 G</div>
+        <div class="fee-name">Service Fee G</div>
+        <div class="fee-amount"><span class="currency">$</span>5,999<span class="unit"> / person · 人</span></div>
+        <a href="/booking.html?tier=service_g" class="fee-cta">Select / 选择</a>
+      </div>
+
+      <!-- VIP Service Fee — $8,999 -->
+      <div class="fee-card vip-tier">
+        <div class="fee-label" style="color: var(--gold-dark);">VIP 服务费</div>
+        <div class="fee-name">VIP Service Fee</div>
+        <div class="fee-amount"><span class="currency">$</span>8,999<span class="unit"> / person · 人</span></div>
+        <a href="/booking.html?tier=vip_service" class="fee-cta">Select / 选择</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ====== FOOTER NOTE ====== -->
+  <div class="pricing-note">
+    <p>
+      All fees are confirmed before service begins. Final tier assignment depends on service scope and complexity.<br>
+      Hospital fees are separate from YuanU coordination fees and are charged transparently by the hospital.<br><br>
+      所有费用在服务开始前确认，最终档位根据服务范围和复杂程度确定。<br>
+      医院费用与远游协调服务费分开收取，由医院透明计费。
+    </p>
+  </div>
+
+</div>
