@@ -52,11 +52,7 @@ module.exports = async function handler(req, res) {
   } catch (e) {
     console.error('[vercel-api] unexpected error:', e);
     if (!res.headersSent) {
-      const hint = String(e && e.message || '')
-        .replace(/postgres(?:ql)?:\/\/\S+/gi, '[redacted]')
-        .slice(0, 180);
-      const code = /^[A-Za-z0-9_]{2,40}$/.test(String(e && e.code || '')) ? String(e.code) : 'internal_error';
-      sendJSON(res, 500, fail(hint || 'Internal server error', code));
+      sendJSON(res, 500, fail('Internal server error', 'internal_error'));
     }
   }
 };
