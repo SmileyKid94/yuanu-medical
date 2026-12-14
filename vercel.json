@@ -26,7 +26,7 @@
   ],
   "functions": {
     "api/index.js": {
-      "includeFiles": "{config/**,db/**,lib/**,server.cjs,404.html}"
+      "includeFiles": "db/schema.sql"
     }
   }
 }

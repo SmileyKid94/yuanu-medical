@@ -5,7 +5,7 @@
   "description": "YuanU Medical Concierge — static multi-page bilingual site with booking/order/payment API",
   "type": "commonjs",
   "engines": {
-    "node": ">=24"
+    "node": "24.x"
   },
   "scripts": {
     "start": "node server.cjs"
