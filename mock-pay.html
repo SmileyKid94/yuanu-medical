@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Test Payment — YuanU Medical Concierge</title>
+  <meta name="robots" content="noindex, follow">
+  <style>
+    :root {
+      --teal-900: #134E4A; --teal-800: #1a6b66; --teal-700: #1f8a83; --teal-100: #e0f2f1;
+      --gold: #C9A96E; --gold-dark: #a8894e; --gold-light: #f5edd6;
+      --bg: #FAFAF7; --card: #fff; --text: #1a1a1a; --muted: #8a9494; --border: #e5e7eb;
+      --error: #dc2626; --success: #16a34a; --radius: 12px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.6; min-height: 100vh;
+      display: flex; align-items: center; justify-content: center; padding: 1.5rem;
+    }
+    .panel {
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+      max-width: 460px; width: 100%; padding: 2.2rem; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    }
+    .result-lang {
+      display: flex; gap: 0.4rem; justify-content: flex-end; margin-bottom: 0.9rem;
+    }
+    .result-lang button {
+      min-width: 44px; min-height: 44px; padding: 0.55rem 0.9rem; border-radius: 8px;
+      border: 1px solid var(--border); background: #fff; color: var(--teal-700);
+      font-size: 0.85rem; font-weight: 700; cursor: pointer; font-family: inherit;
+    }
+    .result-lang button:hover { border-color: var(--teal-700); }
+    .result-lang button.active { background: var(--teal-900); color: #fff; border-color: var(--teal-900); }
+    .result-lang button:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+    .badge { display: inline-block; background: var(--gold-light); border: 1px solid var(--gold); color: var(--gold-dark);
+      font-size: 0.72rem; font-weight: 800; letter-spacing: 0.08em; padding: 3px 10px; border-radius: 999px; margin-bottom: 1rem; }
+    h1 { font-size: 1.35rem; color: var(--teal-900); margin-bottom: 0.5rem; }
+    p { color: var(--muted); font-size: 0.92rem; margin-bottom: 1.25rem; }
+    .order-line { font-size: 0.85rem; color: var(--muted); background: var(--teal-100); padding: 0.5rem 0.8rem; border-radius: 8px; margin-bottom: 1.4rem; font-family: ui-monospace, monospace; overflow-wrap: anywhere; }
+    .actions { display: flex; flex-direction: column; gap: 0.7rem; }
+    .btn { display: block; min-height: 44px; padding: 0.8rem; border-radius: 8px; font-weight: 700; text-decoration: none; font-size: 0.95rem; display: flex; align-items: center; justify-content: center; }
+    .btn-pay { background: var(--teal-900); color: #fff; }
+    .btn-pay:hover { background: var(--teal-800); }
+    .btn-cancel { background: #fff; color: var(--error); border: 1.5px solid var(--border); }
+    .btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+    .error-box { display: none; margin-top: 0.8rem; padding: 0.75rem 0.9rem; border-radius: 8px;
+      background: #fef2f2; border: 1px solid #fecaca; color: var(--error); font-size: 0.85rem; text-align: left; }
+    .error-box .lang-en, .error-box .lang-zh { display: block; }
+    .foot { margin-top: 1.2rem; font-size: 0.75rem; color: var(--muted); }
+  </style>
+    <link rel="stylesheet" href="assets/css/site-common.css">
+</head>
+<body data-lang="en">
+  <div class="panel">
+    <div class="result-lang" role="group" aria-label="Language / 语言">
+      <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-set-lang="zh" aria-pressed="false">中文</button>
+    </div>
+    <div class="badge"><span class="lang-en">TEST / Preview Environment</span><span class="lang-zh">测试 / 预览环境</span></div>
+    <h1>
+      <span class="lang-en">Simulated Payment</span>
+      <span class="lang-zh">模拟支付</span>
+    </h1>
+    <p class="lang-en">This is a test page for verifying the booking flow in a preview environment. No real payment will be charged.</p>
+    <p class="lang-zh">这是预览环境用于验证预约流程的测试页面，不会产生真实扣款。</p>
+    <div class="order-line" id="orderLine">order: —</div>
+    <div class="actions">
+      <a class="btn btn-pay" href="#" id="payBtn"><span class="lang-en">Simulate Successful Payment</span><span class="lang-zh">模拟支付成功</span></a>
+      <a class="btn btn-cancel" href="#" id="cancelBtn"><span class="lang-en">Simulate Cancellation</span><span class="lang-zh">模拟取消</span></a>
+    </div>
+    <div class="error-box" id="errorBox">
+      <span class="lang-en" id="errorEn"></span>
+      <span class="lang-zh" id="errorZh"></span>
+    </div>
+    <div class="foot"><span class="lang-en">Real PayPal acceptance is not configured in this environment.</span><span class="lang-zh">当前环境未配置真实 PayPal 收款。</span></div>
+  </div>
+
+  <script>
+    (function () {
+      var LANG_KEY = 'yuanu-lang';
+      function currentLang() {
+        try {
+          var v = localStorage.getItem(LANG_KEY);
+          if (v === 'zh' || v === 'en') return v;
+        } catch (e) {}
+        return 'en';
+      }
+      function applyLang(lang) {
+        document.body.setAttribute('data-lang', lang);
+        document.documentElement.setAttribute('lang', lang === 'zh' ? 'zh-CN' : 'en');
+        var btns = document.querySelectorAll('.result-lang button[data-set-lang]');
+        for (var i = 0; i < btns.length; i++) {
+          var on = btns[i].getAttribute('data-set-lang') === lang;
+          btns[i].classList.toggle('active', on);
+          btns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+        }
+      }
+      function setLang(lang) {
+        try { localStorage.setItem(LANG_KEY, lang); } catch (e) {}
+        applyLang(lang);
+      }
+      var toggles = document.querySelectorAll('.result-lang button[data-set-lang]');
+      for (var t = 0; t < toggles.length; t++) {
+        toggles[t].addEventListener('click', function () {
+          setLang(this.getAttribute('data-set-lang'));
+        });
+      }
+      applyLang(currentLang());
+
+      var params = new URLSearchParams(window.location.search);
+      var orderId = params.get('order_id') || '';
+      document.getElementById('orderLine').textContent = 'order: ' + orderId;
+      var payBtn = document.getElementById('payBtn');
+      var cancelBtn = document.getElementById('cancelBtn');
+      var errorBox = document.getElementById('errorBox');
+      function showError(enMsg, zhMsg) {
+        if (!errorBox) return;
+        document.getElementById('errorEn').textContent = enMsg;
+        document.getElementById('errorZh').textContent = zhMsg;
+        errorBox.style.display = 'block';
+      }
+      if (payBtn) {
+        payBtn.addEventListener('click', function (e) {
+          e.preventDefault();
+          if (!orderId) { window.location.href = '/payment-cancel.html'; return; }
+          payBtn.textContent = currentLang() === 'zh' ? '处理中…' : 'Processing…';
+          fetch('/api/payments/mock/capture', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ order_id: orderId })
+          }).then(function (r) {
+            return r.json().then(function (d) { return { httpOk: r.ok, d: d }; });
+          }).then(function (r) {
+            if (!r.httpOk || !r.d || r.d.ok !== true) {
+              var enMsg = (r.d && r.d.error) ? String(r.d.error) : 'Capture failed';
+              var zhMsg = (r.d && r.d.error) ? String(r.d.error) : '确认失败';
+              showError(enMsg, zhMsg);
+              payBtn.innerHTML = '<span class="lang-en">Simulate Successful Payment</span><span class="lang-zh">模拟支付成功</span>';
+              return;
+            }
+            window.location.href = '/payment-success.html?order_id=' + encodeURIComponent(orderId);
+          }).catch(function () {
+            showError('Network error while confirming the simulated payment. Please retry.', '确认模拟支付时发生网络错误，请重试。');
+            payBtn.innerHTML = '<span class="lang-en">Simulate Successful Payment</span><span class="lang-zh">模拟支付成功</span>';
+          });
+        });
+      }
+      if (cancelBtn) {
+        cancelBtn.href = '/payment-cancel.html' + (orderId ? '?order_id=' + encodeURIComponent(orderId) : '');
+      }
+    })();
+  </script>
+  <script src="assets/js/site-common.js" defer></script>
+</body>
+</html>

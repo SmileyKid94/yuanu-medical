@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payment Not Completed — YuanU Medical Concierge</title>
+  <meta name="description" content="Your payment was not completed and no charge was taken. You can safely return to booking or the homepage.">
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="https://beijinghealthcarenavigation.com/payment-cancel.html">
+  <style>
+    :root {
+      --teal-900: #134E4A; --teal-800: #1a6b66; --teal-700: #1f8a83; --teal-100: #e0f2f1;
+      --gold: #C9A96E; --gold-dark: #a8894e; --gold-light: #f5edd6;
+      --bg: #FAFAF7; --card: #fff; --text: #1a1a1a; --muted: #5a6368; --border: #e5e7eb;
+      --warning: #b45309; --radius: 12px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.65; min-height: 100vh;
+      display: flex; align-items: center; justify-content: center; padding: 1.5rem;
+    }
+    .panel {
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+      max-width: 520px; width: 100%; padding: 2.4rem; box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    }
+    .result-lang {
+      display: flex; gap: 0.4rem; justify-content: flex-end; margin-bottom: 0.9rem;
+    }
+    .result-lang button {
+      min-width: 44px; min-height: 44px; padding: 0.55rem 0.9rem; border-radius: 8px;
+      border: 1px solid var(--border); background: #fff; color: var(--teal-700);
+      font-size: 0.85rem; font-weight: 700; cursor: pointer; font-family: inherit;
+    }
+    .result-lang button:hover { border-color: var(--teal-700); }
+    .result-lang button.active { background: var(--teal-900); color: #fff; border-color: var(--teal-900); }
+    .result-lang button:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+    .icon { width: 60px; height: 60px; border-radius: 50%; background: #fffbeb; color: var(--warning);
+      display: flex; align-items: center; justify-content: center; font-size: 1.7rem; margin-bottom: 1.1rem; }
+    h1 { font-size: 1.45rem; color: var(--teal-900); margin-bottom: 0.6rem; }
+    p { color: var(--muted); font-size: 0.95rem; margin-bottom: 1rem; }
+    .order-box { background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 0.9rem 1rem; margin-bottom: 1.4rem; font-size: 0.9rem; }
+    .order-box div { display: flex; justify-content: space-between; padding: 0.25rem 0; gap: 0.6rem; }
+    .order-box .k { color: var(--muted); }
+    .order-box .v { font-weight: 600; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; text-align: right; overflow-wrap: anywhere; }
+    .actions { display: flex; gap: 0.8rem; flex-wrap: wrap; }
+    .btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0.7rem 1.3rem; border-radius: 8px; font-weight: 700; text-decoration: none; font-size: 0.9rem; }
+    .btn-primary { background: var(--teal-900); color: #fff; }
+    .btn-primary:hover { background: var(--teal-800); }
+    .btn-outline { background: #fff; color: var(--teal-700); border: 1.5px solid var(--border); }
+    .btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+  </style>
+    <link rel="stylesheet" href="assets/css/site-common.css">
+</head>
+<body data-lang="en">
+  <div class="panel">
+    <div class="result-lang" role="group" aria-label="Language / 语言">
+      <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-set-lang="zh" aria-pressed="false">中文</button>
+    </div>
+    <div class="icon">✕</div>
+    <h1>
+      <span class="lang-en">Payment Not Completed</span>
+      <span class="lang-zh">付款未完成</span>
+    </h1>
+    <p>
+      <span class="lang-en">You cancelled the payment, or the payment was not completed. No service has been scheduled and no payment has been taken. You can retry safely.</span>
+      <span class="lang-zh">您取消了付款，或付款未能完成。尚未安排任何服务，也未被扣款，您可以安全地重新预约。</span>
+    </p>
+    <div class="order-box">
+      <div><span class="k"><span class="lang-en">Order ID</span><span class="lang-zh">订单号</span></span><span class="v"><span class="lang-en" id="orderIdEn">—</span><span class="lang-zh" id="orderIdZh">—</span></span></div>
+    </div>
+    <div class="actions">
+      <a class="btn btn-primary" href="/booking.html"><span class="lang-en">Back to Booking</span><span class="lang-zh">返回预约</span></a>
+      <a class="btn btn-outline" href="/"><span class="lang-en">Return to Homepage</span><span class="lang-zh">返回首页</span></a>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var LANG_KEY = 'yuanu-lang';
+      function currentLang() {
+        try {
+          var v = localStorage.getItem(LANG_KEY);
+          if (v === 'zh' || v === 'en') return v;
+        } catch (e) {}
+        return 'en';
+      }
+      function applyLang(lang) {
+        document.body.setAttribute('data-lang', lang);
+        document.documentElement.setAttribute('lang', lang === 'zh' ? 'zh-CN' : 'en');
+        var btns = document.querySelectorAll('.result-lang button[data-set-lang]');
+        for (var i = 0; i < btns.length; i++) {
+          var on = btns[i].getAttribute('data-set-lang') === lang;
+          btns[i].classList.toggle('active', on);
+          btns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+        }
+      }
+      function setLang(lang) {
+        try { localStorage.setItem(LANG_KEY, lang); } catch (e) {}
+        applyLang(lang);
+      }
+      var toggles = document.querySelectorAll('.result-lang button[data-set-lang]');
+      for (var t = 0; t < toggles.length; t++) {
+        toggles[t].addEventListener('click', function () {
+          setLang(this.getAttribute('data-set-lang'));
+        });
+      }
+      applyLang(currentLang());
+
+      var params = new URLSearchParams(window.location.search);
+      var orderId = params.get('order_id') || '';
+      var v = orderId || '—';
+      document.getElementById('orderIdEn').textContent = v;
+      document.getElementById('orderIdZh').textContent = v;
+    })();
+  </script>
+  <script src="assets/js/site-common.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payment Confirmation — YuanU Medical Concierge</title>
+  <meta name="description" content="Payment confirmation for your YuanU Medical Concierge service order.">
+  <link rel="canonical" href="https://beijinghealthcarenavigation.com/payment-success.html">
+  <meta name="robots" content="noindex, follow">
+  <meta property="og:title" content="Payment Confirmation — YuanU Medical Concierge">
+  <meta property="og:type" content="website">
+  <style>
+    :root {
+      --teal-900: #134E4A; --teal-800: #1a6b66; --teal-700: #1f8a83; --teal-100: #e0f2f1;
+      --gold: #C9A96E; --gold-dark: #a8894e; --gold-light: #f5edd6;
+      --bg: #FAFAF7; --card: #fff; --text: #1a1a1a; --muted: #5a6368; --border: #e5e7eb;
+      --success: #16a34a; --pending: #b45309; --radius: 12px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.65; min-height: 100vh;
+      display: flex; align-items: center; justify-content: center; padding: 1.5rem;
+    }
+    .panel {
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+      max-width: 520px; width: 100%; padding: 2.4rem; box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    }
+    .result-lang {
+      display: flex; gap: 0.4rem; justify-content: flex-end; margin-bottom: 0.9rem;
+    }
+    .result-lang button {
+      min-width: 44px; min-height: 44px; padding: 0.55rem 0.9rem; border-radius: 8px;
+      border: 1px solid var(--border); background: #fff; color: var(--teal-700);
+      font-size: 0.85rem; font-weight: 700; cursor: pointer; font-family: inherit;
+    }
+    .result-lang button:hover { border-color: var(--teal-700); }
+    .result-lang button.active { background: var(--teal-900); color: #fff; border-color: var(--teal-900); }
+    .result-lang button:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+    .icon {
+      width: 60px; height: 60px; border-radius: 50%; background: #f0fdf4; color: var(--success);
+      display: flex; align-items: center; justify-content: center; font-size: 1.9rem; margin-bottom: 1.1rem;
+    }
+    .icon.pending { background: #fffbeb; color: var(--pending); }
+    h1 { font-size: 1.45rem; color: var(--teal-900); margin-bottom: 0.6rem; }
+    p { color: var(--muted); font-size: 0.95rem; margin-bottom: 1rem; }
+    .status-line { font-size: 0.88rem; background: var(--teal-100); border-radius: 8px; padding: 0.6rem 0.9rem; margin-bottom: 1.1rem; }
+    .status-line strong { color: var(--teal-900); }
+    .order-box { background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 0.9rem 1rem; margin-bottom: 1.4rem; font-size: 0.9rem; }
+    .order-box div { display: flex; justify-content: space-between; padding: 0.25rem 0; gap: 0.6rem; }
+    .order-box .k { color: var(--muted); }
+    .order-box .v { font-weight: 600; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; text-align: right; overflow-wrap: anywhere; }
+    .note { font-size: 0.82rem; color: var(--muted); background: var(--gold-light); border-radius: 8px; padding: 0.75rem 0.9rem; margin-bottom: 1.5rem; }
+    .note strong { color: var(--gold-dark); }
+    .actions { display: flex; gap: 0.8rem; flex-wrap: wrap; }
+    .btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0.7rem 1.3rem; border-radius: 8px; font-weight: 700; text-decoration: none; font-size: 0.9rem; }
+    .btn-primary { background: var(--teal-900); color: #fff; }
+    .btn-primary:hover { background: var(--teal-800); }
+    .btn-outline { background: #fff; color: var(--teal-700); border: 1.5px solid var(--border); }
+    .btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+    .hidden { display: none !important; }
+  </style>
+    <link rel="stylesheet" href="assets/css/site-common.css">
+</head>
+<body data-lang="en">
+  <div class="panel">
+    <div class="result-lang" role="group" aria-label="Language / 语言">
+      <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-set-lang="zh" aria-pressed="false">中文</button>
+    </div>
+    <div class="icon pending" id="icon">…</div>
+    <h1 id="title">
+      <span class="lang-en" data-state="pending-en">Checking Payment Status</span>
+      <span class="lang-zh" data-state="pending-zh">正在确认支付状态</span>
+      <span class="lang-en" data-state="failure-en">Payment Status Unavailable</span>
+      <span class="lang-zh" data-state="failure-zh">暂时无法获取支付状态</span>
+      <span class="lang-en" data-state="success-en">Payment Received</span>
+      <span class="lang-zh" data-state="success-zh">已收到付款</span>
+    </h1>
+    <p id="subtitle">
+      <span class="lang-en" data-state="pending-en">We are confirming your payment with the payment provider. Please stay on this page or check your email — the order is confirmed only after the payment provider confirms it.</span>
+      <span class="lang-zh" data-state="pending-zh">我们正在与支付机构确认您的付款。请留在本页或查看电子邮件——订单将在支付机构确认后才生效。</span>
+      <span class="lang-en" data-state="failure-en">We could not confirm your payment right now. No service will be scheduled until the payment provider confirms it. Please try refreshing later or email us with your order number.</span>
+      <span class="lang-zh" data-state="failure-zh">我们暂时无法确认您的付款。在支付机构确认之前，不会安排任何服务。请稍后刷新页面，或发送邮件并提供订单号联系我们。</span>
+      <span class="lang-en" data-state="success-en">Thank you — your order has been confirmed. We will contact you by email to arrange the service.</span>
+      <span class="lang-zh" data-state="success-zh">感谢您——您的订单已确认。我们会通过电子邮件与您联系以安排服务。</span>
+    </p>
+    <div class="status-line hidden" id="pendingLine">
+      <span class="lang-en" data-state="pending-en"><strong>Important:</strong> your payment is being confirmed. Please keep this page or check your email — the order is confirmed as soon as the payment provider confirms it.</span>
+      <span class="lang-zh" data-state="pending-zh"><strong>重要提示：</strong>您的付款正在确认中。请保持本页打开或查看电子邮件——支付机构一经确认，订单即生效。</span>
+      <span class="lang-en" data-state="failure-en"><strong>Note:</strong> if the payment provider has already charged you and your order is still pending here, email <strong>contact@yuanu.com</strong> with your order number.</span>
+      <span class="lang-zh" data-state="failure-zh"><strong>提示：</strong>如果支付机构已扣款但本页仍显示待确认，请发送邮件至 <strong>contact@yuanu.com</strong> 并附上订单号。</span>
+    </div>
+    <div class="order-box">
+      <div><span class="k"><span class="lang-en">Order ID</span><span class="lang-zh">订单号</span></span><span class="v"><span class="lang-en" id="orderIdEn">—</span><span class="lang-zh" id="orderIdZh">—</span></span></div>
+      <div><span class="k"><span class="lang-en">Booking ID</span><span class="lang-zh">预约号</span></span><span class="v"><span class="lang-en" id="bookingIdEn">—</span><span class="lang-zh" id="bookingIdZh">—</span></span></div>
+      <div><span class="k"><span class="lang-en">Amount</span><span class="lang-zh">金额</span></span><span class="v"><span class="lang-en" id="amountEn">—</span><span class="lang-zh" id="amountZh">—</span></span></div>
+      <div><span class="k"><span class="lang-en">Status</span><span class="lang-zh">状态</span></span><span class="v"><span class="lang-en" id="statusEn">—</span><span class="lang-zh" id="statusZh">—</span></span></div>
+    </div>
+    <div class="note" id="note">
+      <span class="lang-en">If you have questions about this order, email <strong>contact@yuanu.com</strong> and include your order number. Replies are sent within one business day (Beijing time).</span>
+      <span class="lang-zh">如果您对此订单有疑问，请发送邮件至 <strong>contact@yuanu.com</strong>，并附上您的订单号。我们将在（北京时间）一个工作日内回复。</span>
+    </div>
+    <div class="actions">
+      <a class="btn btn-primary" href="/"><span class="lang-en">Return to Homepage</span><span class="lang-zh">返回首页</span></a>
+      <a class="btn btn-outline" href="/contact.html"><span class="lang-en">Contact Us</span><span class="lang-zh">联系我们</span></a>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // Language toggle (lightweight, no shared header) + bilingual rendering.
+      var LANG_KEY = 'yuanu-lang';
+      function currentLang() {
+        try {
+          var v = localStorage.getItem(LANG_KEY);
+          if (v === 'zh' || v === 'en') return v;
+        } catch (e) {}
+        return 'en';
+      }
+      function applyLang(lang) {
+        document.body.setAttribute('data-lang', lang);
+        document.documentElement.setAttribute('lang', lang === 'zh' ? 'zh-CN' : 'en');
+        var btns = document.querySelectorAll('.result-lang button[data-set-lang]');
+        for (var i = 0; i < btns.length; i++) {
+          var on = btns[i].getAttribute('data-set-lang') === lang;
+          btns[i].classList.toggle('active', on);
+          btns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+        }
+      }
+      function setLang(lang) {
+        try { localStorage.setItem(LANG_KEY, lang); } catch (e) {}
+        applyLang(lang);
+      }
+      var toggles = document.querySelectorAll('.result-lang button[data-set-lang]');
+      for (var t = 0; t < toggles.length; t++) {
+        toggles[t].addEventListener('click', function () {
+          setLang(this.getAttribute('data-set-lang'));
+        });
+      }
+      applyLang(currentLang());
+
+      var params = new URLSearchParams(window.location.search);
+      var orderId = params.get('order_id') || '';
+      var orderIdElEn = document.getElementById('orderIdEn');
+      var orderIdElZh = document.getElementById('orderIdZh');
+      orderIdElEn.textContent = orderId || '—';
+      orderIdElZh.textContent = orderId || '—';
+      // 初始状态必须是中性的：不是 confirmed，也不是 checked——只有服务端确认 paid 后才显示成功
+      var icon = document.getElementById('icon');
+      var title = document.getElementById('title');
+      var subtitle = document.getElementById('subtitle');
+      var pendingLine = document.getElementById('pendingLine');
+      var statusEn = document.getElementById('statusEn');
+      var statusZh = document.getElementById('statusZh');
+      var STATUS_LABELS = {
+        paid: ['Paid', '已支付'],
+        pending: ['Pending', '待确认'],
+        unknown: ['Unknown', '未知'],
+        unavailable: ['Unavailable', '暂不可用'],
+        'order id missing': ['Order ID missing', '缺少订单号'],
+        'not ok': ['Unavailable', '暂不可用']
+      };
+      function setBilingualValue(elEn, elZh, valEn, valZh) {
+        elEn.textContent = valEn;
+        elZh.textContent = valZh;
+      }
+      function setStatusLabel(raw) {
+        var labels = STATUS_LABELS[raw] || STATUS_LABELS.unavailable;
+        setBilingualValue(statusEn, statusZh, labels[0], labels[1]);
+      }
+      function showState(state, statusRaw) {
+        title.setAttribute('data-state', state + '-en');
+        subtitle.setAttribute('data-state', state + '-en');
+        pendingLine.setAttribute('data-state', state + '-en');
+        void title; void subtitle;
+        title.querySelectorAll('span').forEach(function (sp) {
+          sp.style.display = (sp.getAttribute('data-state') === state + '-en' || sp.getAttribute('data-state') === state + '-zh') ? '' : 'none';
+        });
+        subtitle.querySelectorAll('span').forEach(function (sp) {
+          sp.style.display = (sp.getAttribute('data-state') === state + '-en' || sp.getAttribute('data-state') === state + '-zh') ? '' : 'none';
+        });
+        pendingLine.querySelectorAll('span').forEach(function (sp) {
+          sp.style.display = (sp.getAttribute('data-state') === state + '-en' || sp.getAttribute('data-state') === state + '-zh') ? '' : 'none';
+        });
+        if (state === 'success') pendingLine.classList.add('hidden');
+        else pendingLine.classList.remove('hidden');
+        if (state === 'success') { icon.classList.remove('pending'); icon.textContent = '✓'; }
+        else { icon.classList.add('pending'); icon.textContent = state === 'failure' ? '!' : '…'; }
+        if (statusRaw) setStatusLabel(statusRaw);
+      }
+      function setPending() {
+        showState('pending', null);
+      }
+      function setFailure() {
+        showState('failure', 'unavailable');
+      }
+      function setSuccess(sku, amount, bookingId) {
+        showState('success', 'paid');
+        if (bookingId) setBilingualValue(document.getElementById('bookingIdEn'), document.getElementById('bookingIdZh'), bookingId, bookingId);
+        if (amount) setBilingualValue(document.getElementById('amountEn'), document.getElementById('amountZh'), amount, amount);
+        void sku;
+      }
+      if (!orderId) {
+        setFailure();
+        setStatusLabel('order id missing');
+        return;
+      }
+      setPending();
+
+      fetch('/api/orders/' + encodeURIComponent(orderId), { headers: { Accept: 'application/json' } })
+        .then(function (r) {
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          return r.json();
+        })
+        .then(function (d) {
+          if (!d || !d.ok) throw new Error('not ok');
+          var o = d.data || d;
+          var st = o.payment_status || 'unknown';
+          if (st === 'paid') {
+            var amt = (o.currency ? o.currency + ' ' : '') + (Number(o.amount_due) || 0);
+            setSuccess(o.sku, amt, o.booking_id || null);
+          } else {
+            setPending();
+            setStatusLabel(st);
+          }
+        })
+        .catch(function (e) {
+          setFailure();
+        });
+    })();
+  </script>
+  <script src="assets/js/site-common.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "name": "yuanu-medical-concierge",
+  "version": "2.0.0",
+  "private": true,
+  "description": "YuanU Medical Concierge — static multi-page bilingual site with booking/order/payment API",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node server.cjs"
+  },
+  "dependencies": {
+    "pg": "^8.13.1"
+  }
+}

@@ -4,8 +4,9 @@
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="robots" content="noindex">
+  <meta name="robots" content="noindex, follow">
   <title>Page not found · YuanU Medical Concierge</title>
+  <meta name="description" content="The page you requested could not be found on beijinghealthcarenavigation.com. Return to the homepage or contact our coordinator for assistance.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Noto+Serif+SC:wght@400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -98,8 +99,9 @@
       font-family: inherit;
     }
   </style>
+    <link rel="stylesheet" href="assets/css/site-common.css">
 </head>
-<body>
+<body data-lang="en">
   <button class="lang-toggle" onclick="toggleLang()">中文 / EN</button>
   <div class="wrap">
     <div class="code">404</div>
@@ -131,5 +133,6 @@
       document.documentElement.setAttribute('lang', next === 'zh' ? 'zh-CN' : 'en');
     }
   </script>
+  <script src="assets/js/site-common.js" defer></script>
 </body>
 </html>

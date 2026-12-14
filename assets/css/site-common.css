@@ -1,0 +1,200 @@
+/* YuanU Medical Concierge · Site Common · Round-3
+   Unified language isolation, mobile navigation, table scroll, primary CTA.
+   Linked by every page via <link rel="stylesheet" href="assets/css/site-common.css"> */
+
+/* ---------- 1. Unified language isolation (authoritative, always wins) ---------- */
+body[data-lang="en"] .lang-zh,
+body[data-lang="zh"] .lang-en {
+  display: none !important;
+}
+
+/* ---------- 2. Global memory font pairing ---------- */
+body[data-lang="zh"] {
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei",
+               "Noto Sans SC", "Segoe UI", Roboto, sans-serif;
+}
+
+/* ---------- 3. Primary CTA (solves hero low-contrast link) ---------- */
+.btn-primary {
+  display: inline-block;
+  background: var(--brand-gold, #C9A961);
+  color: var(--brand-navy, #0F2A44);
+  border: 2px solid var(--brand-gold, #C9A961);
+  padding: 10px 26px;
+  border-radius: 4px;
+  font-weight: 700;
+  font-size: 15px;
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s;
+}
+.btn-primary:hover {
+  background: var(--brand-gold-dark, #a8894d);
+  color: #fff;
+}
+
+/* ---------- 4. Mobile navigation (hamburger built by site-common.js) ---------- */
+.nav-toggle {
+  display: none;
+}
+@media (max-width: 720px) {
+  /* backdrop-filter on .topbar creates a containing block that traps
+     position:fixed descendants inside the 135px header (Round-5 fix). */
+  .topbar {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+  .topbar .nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 999;
+    display: none;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    background: #fff;
+    padding: 24px 28px 40px;
+    overflow-y: auto;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+  }
+  /* JS sets inline top to just below the header at open time */
+  .topbar .nav.open {
+    display: flex;
+  }
+  .topbar .nav > a {
+    font-size: 17px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border, #e5e7eb);
+    width: 100%;
+  }
+  .topbar .nav > a::after { display: none !important; }
+  .topbar .nav .nav-dropdown {
+    width: 100%;
+    border-bottom: 1px solid var(--border, #e5e7eb);
+  }
+  .topbar .nav .nav-dropdown > .nav-dropdown-toggle {
+    display: block;
+    padding: 14px 0;
+    font-size: 17px;
+    color: inherit;
+    cursor: default;
+  }
+  .topbar .nav .nav-dropdown-menu {
+    position: static;
+    display: block;
+    box-shadow: none;
+    border: none;
+    background: transparent;
+    padding: 0 0 10px 12px;
+    left: auto;
+    right: auto;
+    top: auto;
+    transform: none;
+    min-width: 0;
+    width: 100%;
+    box-sizing: border-box;
+    margin-top: 0;
+  }
+  .topbar .nav .nav-dropdown-menu a {
+    padding: 9px 0;
+    font-size: 14.5px;
+    border: none;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  /* hamburger button: 44px touch target, second row next to lang toggle */
+  .nav-toggle {
+    display: inline-flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 44px;
+    height: 44px;
+    padding: 10px;
+    background: transparent;
+    border: 1px solid var(--rule, #eceff3);
+    border-radius: 6px;
+    cursor: pointer;
+    order: 2;
+    margin-left: auto;
+    flex: 0 0 auto;
+  }
+  .nav-toggle span {
+    display: block;
+    height: 2px;
+    width: 100%;
+    background: var(--teal-800, #1a6b66);
+    transition: transform 0.2s, opacity 0.2s;
+  }
+  .nav-toggle[aria-expanded="true"] span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+  .nav-toggle[aria-expanded="true"] span:nth-child(2) {
+    opacity: 0;
+  }
+  .nav-toggle[aria-expanded="true"] span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+  .topbar .topbar-inner {
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+  .topbar .brand {
+    min-width: 0;
+    order: 1;
+    flex: 1 1 auto;
+  }
+  /* lang toggle moves to its own second row: brand row, then toggle row */
+  .topbar .lang-toggle {
+    order: 3;
+    margin-left: 0 !important;
+    width: 100%;
+    justify-content: flex-end;
+  }
+  .topbar .lang-toggle button {
+    min-height: 44px;
+    padding: 10px 16px;
+    font-size: 13px;
+  }
+  /* hamburger rides the first row next to the brand */
+  .navbar-right {
+    order: 2;
+    margin-left: auto;
+  }
+}
+
+/* ---------- 5. Local horizontal scroll for wide tables ---------- */
+.table-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: 24px 0;
+}
+.table-scroll table {
+  margin: 0;
+}
+.table-scroll:focus-visible {
+  outline: 2px solid var(--gold, #C9A961);
+  outline-offset: 2px;
+}
+
+/* ---------- 6. Mobile: collapse inline multi-column grids ----------
+   Inline style="grid-template-columns: ..." survives page-level media
+   queries, so an !important rule is required to beat inline specificity.
+   Matches any inline grid whose template contains 2+ fr tracks. */
+@media (max-width: 720px) {
+  [style*="grid-template-columns: 1fr 1fr"],
+  [style*="grid-template-columns: 1fr 1fr 1fr"],
+  [style*="grid-template-columns: 1fr 1fr 1fr 1fr"],
+  [style*="grid-template-columns: repeat(2, 1fr)"],
+  [style*="grid-template-columns: repeat(3, 1fr)"],
+  [style*="grid-template-columns: repeat(4, 1fr)"],
+  [style*="grid-template-columns: 1.4fr 1fr"] {
+    grid-template-columns: 1fr !important;
+    gap: 18px !important;
+  }
+}

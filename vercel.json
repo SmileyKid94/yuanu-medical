@@ -1,0 +1,32 @@
+{
+  "redirects": [
+    { "source": "/booking", "destination": "/booking.html", "statusCode": 308 },
+    { "source": "/privacy-policy", "destination": "/privacy-policy.html", "statusCode": 308 },
+    { "source": "/privacy.html", "destination": "/privacy-policy.html", "statusCode": 308 },
+    { "source": "/terms-of-service", "destination": "/terms-of-service.html", "statusCode": 308 },
+    { "source": "/refund-policy", "destination": "/refund-policy.html", "statusCode": 308 },
+    { "source": "/insurance-direct-billing", "destination": "/insurance-direct-billing.html", "statusCode": 308 },
+    { "source": "/testimonials", "destination": "/testimonials.html", "statusCode": 308 }
+  ],
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": "/api/index?__path=$1" },
+    { "source": "/lib/(.*)", "destination": "/api/index?__blocked=1" },
+    { "source": "/db/(.*)", "destination": "/api/index?__blocked=1" },
+    { "source": "/scripts/(.*)", "destination": "/api/index?__blocked=1" },
+    { "source": "/config/(.*)", "destination": "/api/index?__blocked=1" },
+    { "source": "/server.cjs", "destination": "/api/index?__blocked=1" },
+    { "source": "/package.json", "destination": "/api/index?__blocked=1" },
+    { "source": "/pnpm-lock.yaml", "destination": "/api/index?__blocked=1" },
+    { "source": "/vercel.json", "destination": "/api/index?__blocked=1" },
+    { "source": "/PACKAGE_MANIFEST.sha256", "destination": "/api/index?__blocked=1" },
+    { "source": "/(.*)\\.md", "destination": "/api/index?__blocked=1" },
+    { "source": "/(.*)\\.cjs", "destination": "/api/index?__blocked=1" },
+    { "source": "/(.*)\\.sql", "destination": "/api/index?__blocked=1" },
+    { "source": "/(.*)\\.sh", "destination": "/api/index?__blocked=1" }
+  ],
+  "functions": {
+    "api/index.js": {
+      "includeFiles": "{config/**,db/**,lib/**,server.cjs,404.html}"
+    }
+  }
+}

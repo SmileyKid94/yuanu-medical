@@ -1,10 +1,17 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Book Your Service — YuanU Medical Concierge</title>
-  <meta name="description" content="Book your health screening or specialist consultation service with YuanU Medical Concierge in Beijing.">
+  <title>Book a Service — YuanU Medical Concierge</title>
+  <meta name="description" content="Book pre-assessment, health screening coordination or specialist service support with YuanU Medical Concierge in Beijing. Secure booking with clear pricing.">
+  <link rel="canonical" href="https://beijinghealthcarenavigation.com/booking.html">
+  <meta property="og:title" content="Book a Service — YuanU Medical Concierge">
+  <meta property="og:description" content="Transparent service tiers for medical coordination in Beijing. Pre-assessment at USD 249, deductible once against your chosen package.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://beijinghealthcarenavigation.com/booking.html">
+  <meta name="robots" content="index, follow">
   <style>
     :root {
       --teal-900: #134E4A;
@@ -22,6 +29,7 @@
       --text-muted: #8a9499;
       --border: #e5e7eb;
       --error: #dc2626;
+      --success: #16a34a;
       --radius: 12px;
       --radius-sm: 8px;
       --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
@@ -40,8 +48,9 @@
     /* Header */
     .booking-header {
       background: var(--teal-900);
-      padding: 1.5rem 1.5rem;
+      padding: 1.5rem;
       text-align: center;
+      position: relative;
     }
     .booking-header .brand {
       font-size: 1.25rem;
@@ -61,20 +70,28 @@
       transition: color 0.2s;
     }
     .booking-header .back-link:hover { color: #fff; }
-    .booking-header-wrap { position: relative; max-width: 640px; margin: 0 auto; }
+    .booking-header-wrap { position: relative; max-width: 900px; margin: 0 auto; }
+    .lang-toggle {
+      position: absolute; right: 1.5rem; top: 50%; transform: translateY(-50%);
+      display: flex; border: 1px solid rgba(255,255,255,0.35); border-radius: 6px; overflow: hidden;
+    }
+    .lang-toggle button {
+      background: transparent; border: 0; color: rgba(255,255,255,0.75); padding: 6px 12px;
+      font-size: 12px; cursor: pointer; letter-spacing: 0.04em;
+    }
+    .lang-toggle button.active { background: var(--gold); color: #134E4A; font-weight: 700; }
 
     /* Main */
     .booking-main {
-      max-width: 640px;
+      max-width: 900px;
       margin: 0 auto;
       padding: 2.5rem 1.5rem 4rem;
     }
-
     .booking-title {
-      font-size: 1.75rem;
+      font-size: 1.85rem;
       font-weight: 700;
       color: var(--teal-900);
-      margin-bottom: 0.35rem;
+      margin-bottom: 0.4rem;
     }
     .booking-subtitle {
       font-size: 1rem;
@@ -82,38 +99,81 @@
       margin-bottom: 2rem;
     }
 
-    /* Selected tier summary */
-    .tier-summary {
+    /* Service selector */
+    .section-heading {
+      font-size: 1.15rem; font-weight: 700; color: var(--teal-900);
+      margin: 0 0 0.35rem; letter-spacing: 0.02em;
+    }
+    .section-heading-sub {
+      font-size: 0.88rem; color: var(--text-muted); margin-bottom: 1rem;
+    }
+    .tier-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 12px;
+      margin-bottom: 1.75rem;
+    }
+    .tier-card {
+      position: relative;
       background: var(--card-bg);
-      border: 1.5px solid var(--gold);
+      border: 1.5px solid var(--border);
       border-radius: var(--radius);
-      padding: 1.25rem 1.5rem;
-      margin-bottom: 2rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      box-shadow: 0 4px 20px rgba(201, 169, 110, 0.1);
+      padding: 1rem 1.1rem;
+      cursor: pointer;
+      transition: border-color 0.15s, box-shadow 0.15s;
     }
-    .tier-summary .ts-label {
-      font-size: 0.8rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--teal-700);
+    .tier-card:hover { border-color: var(--gold); }
+    .tier-card.selected { border-color: var(--teal-700); box-shadow: var(--shadow-lg); }
+    .tier-card input { position: absolute; opacity: 0; pointer-events: none; }
+    .tier-card .tier-tag {
+      display: inline-block; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.06em;
+      text-transform: uppercase; padding: 3px 8px; border-radius: 999px;
+      background: var(--teal-100); color: var(--teal-800); margin-bottom: 0.5rem;
     }
-    .tier-summary .ts-name {
-      font-size: 1.15rem;
-      font-weight: 700;
-      color: var(--teal-900);
-      margin-top: 0.15rem;
+    .tier-card.featured .tier-tag { background: var(--gold); color: #fff; }
+    .tier-card .tier-name { font-weight: 700; font-size: 0.98rem; color: var(--text-primary); }
+    .tier-card .tier-cn { font-size: 0.82rem; color: var(--text-muted); margin-top: 2px; }
+    .tier-card .tier-price { margin-top: 0.55rem; font-size: 1.35rem; font-weight: 800; color: var(--teal-800); }
+    .tier-card .tier-price .unit { font-size: 0.75rem; font-weight: 500; color: var(--text-muted); }
+    .tier-card .tier-meta { margin-top: 0.5rem; font-size: 0.78rem; color: var(--text-secondary); line-height: 1.55; }
+    .tier-card .tier-meta li { list-style: none; padding-left: 0.1rem; }
+    .assessment-note {
+      font-size: 0.8rem; color: var(--text-secondary); background: var(--gold-light);
+      border-radius: var(--radius-sm); padding: 0.6rem 0.85rem; margin-top: 0.6rem; line-height: 1.55;
     }
-    .tier-summary .ts-price {
-      font-size: 1.75rem;
-      font-weight: 700;
-      color: var(--gold-dark);
-      white-space: nowrap;
+
+    /* Balance mode */
+    .balance-box {
+      background: #fff; border: 1.5px dashed var(--gold); border-radius: var(--radius);
+      padding: 1rem 1.1rem; margin-bottom: 1.75rem; font-size: 0.9rem;
     }
-    .tier-summary .ts-price .cur { font-size: 1rem; }
+    .balance-box .bb-title { font-weight: 700; color: var(--teal-900); margin-bottom: 0.3rem; }
+    .balance-box input {
+      width: 100%; padding: 0.55rem 0.75rem; font-size: 0.9rem; font-family: inherit;
+      border: 1.5px solid var(--border); border-radius: var(--radius-sm); margin-top: 0.4rem;
+    }
+    .balance-box input:focus { border-color: var(--teal-700); outline: none; }
+    .balance-hint { font-size: 0.78rem; color: var(--text-muted); margin-top: 0.35rem; }
+
+    /* Order summary */
+    .order-summary { display: none; }
+    .order-summary[data-ready] { display: block; }
+    .order-summary .os-title { font-weight: 800; color: var(--teal-900); font-size: 0.95rem; margin-bottom: 0.6rem; }
+    .order-summary .os-row {
+      display: flex; justify-content: space-between; gap: 1rem; align-items: baseline;
+      font-size: 0.9rem; padding: 0.28rem 0;
+    }
+    .order-summary .os-label { color: var(--text-secondary); }
+    .order-summary .os-value { font-weight: 600; color: var(--text-primary); text-align: right; }
+    .order-summary .os-total { border-top: 1px solid var(--border); margin-top: 0.3rem; padding-top: 0.55rem; }
+    .order-summary .os-total .os-label, .order-summary .os-total .os-value { font-weight: 800; color: var(--teal-900); font-size: 1rem; }
+    .order-summary .os-note { font-size: 0.78rem; color: var(--text-muted); margin-top: 0.5rem; line-height: 1.5; }
+    .order-summary .os-pending { font-weight: 700; color: #a2650f; }
+    .order-summary [hidden] { display: none !important; }
+    @media (max-width: 480px) {
+      .order-summary .os-row { flex-direction: column; gap: 0.15rem; align-items: flex-start; }
+      .order-summary .os-value { text-align: left; }
+    }
 
     /* Form */
     .booking-form {
@@ -123,436 +183,563 @@
       padding: 2rem;
       box-shadow: var(--shadow);
     }
-    .form-group {
-      margin-bottom: 1.25rem;
-    }
+    .form-group { margin-bottom: 1.25rem; }
     .form-group label {
-      display: block;
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: var(--text-primary);
-      margin-bottom: 0.4rem;
+      display: block; font-size: 0.9rem; font-weight: 600; color: var(--text-primary); margin-bottom: 0.4rem;
     }
     .form-group label .req { color: var(--error); }
-    .form-group .hint {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      margin-top: 0.25rem;
+    .form-group .hint { font-size: 0.8rem; color: var(--text-muted); margin-top: 0.25rem; }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%; padding: 0.65rem 0.85rem; font-size: 0.95rem; font-family: inherit;
+      color: var(--text-primary); background: #fff; border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm); transition: border-color 0.2s, box-shadow 0.2s; outline: none;
     }
-    .form-group input,
-    .form-group select,
-    .form-group textarea {
-      width: 100%;
-      padding: 0.65rem 0.85rem;
-      font-size: 0.95rem;
-      font-family: inherit;
-      color: var(--text-primary);
-      background: #fff;
-      border: 1.5px solid var(--border);
-      border-radius: var(--radius-sm);
-      transition: border-color 0.2s, box-shadow 0.2s;
-      outline: none;
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      border-color: var(--teal-700); box-shadow: 0 0 0 3px rgba(31, 138, 131, 0.1);
     }
-    .form-group input:focus,
-    .form-group select:focus,
-    .form-group textarea:focus {
-      border-color: var(--teal-700);
-      box-shadow: 0 0 0 3px rgba(31, 138, 131, 0.1);
+    .form-group textarea { resize: vertical; min-height: 80px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+    /* Consent */
+    .consent-box {
+      margin-top: 0.5rem; padding: 1rem 1.1rem; border: 1px solid var(--border);
+      border-radius: var(--radius-sm); background: var(--teal-50);
     }
-    .form-group input.error,
-    .form-group select.error,
-    .form-group textarea.error {
-      border-color: var(--error);
-    }
-    .form-group textarea {
-      resize: vertical;
-      min-height: 90px;
-    }
-    .form-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1rem;
-    }
+    .consent-box .cb-title { font-weight: 700; font-size: 0.9rem; color: var(--teal-900); margin-bottom: 0.6rem; }
+    .consent-item { display: flex; align-items: flex-start; gap: 0.6rem; margin-bottom: 0.7rem; font-size: 0.86rem; color: var(--text-secondary); }
+    .consent-item:last-child { margin-bottom: 0; }
+    .consent-item input { width: auto; margin-top: 3px; flex: none; }
+    .consent-item a { color: var(--teal-700); }
+    .consent-required { color: var(--error); }
 
     /* Submit */
     .form-submit {
-      width: 100%;
-      padding: 0.85rem;
-      background: var(--teal-900);
-      color: #fff;
-      font-size: 1rem;
-      font-weight: 700;
-      border: none;
-      border-radius: var(--radius-sm);
-      cursor: pointer;
-      transition: background 0.2s;
-      margin-top: 0.5rem;
+      width: 100%; padding: 0.85rem; background: var(--teal-900); color: #fff;
+      font-size: 1rem; font-weight: 700; border: none; border-radius: var(--radius-sm);
+      cursor: pointer; transition: background 0.2s; margin-top: 0.75rem;
     }
     .form-submit:hover { background: var(--teal-800); }
-    .form-submit:disabled {
-      background: var(--text-muted);
-      cursor: not-allowed;
-    }
+    .form-submit:disabled { background: var(--text-muted); cursor: not-allowed; }
     .form-submit .arrow { margin-left: 0.5rem; }
+    .form-footer { text-align: center; margin-top: 1.25rem; font-size: 0.82rem; color: var(--text-muted); line-height: 1.6; }
 
-    .form-footer {
-      text-align: center;
-      margin-top: 1.25rem;
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      line-height: 1.6;
-    }
-
-    /* Error message */
+    /* Error / notice */
     .form-error-msg {
-      display: none;
-      background: #fef2f2;
-      border: 1px solid #fecaca;
-      color: var(--error);
-      padding: 0.75rem 1rem;
-      border-radius: var(--radius-sm);
-      font-size: 0.88rem;
-      margin-bottom: 1rem;
+      display: none; background: #fef2f2; border: 1px solid #fecaca; color: var(--error);
+      padding: 0.75rem 1rem; border-radius: var(--radius-sm); font-size: 0.88rem; margin-bottom: 1rem;
     }
     .form-error-msg.show { display: block; }
+    .form-info-msg {
+      display: none; background: #f0fdf4; border: 1px solid #bbf7d0; color: var(--success);
+      padding: 0.75rem 1rem; border-radius: var(--radius-sm); font-size: 0.88rem; margin-bottom: 1rem;
+    }
+    .form-info-msg.show { display: block; }
+    .test-mode-badge {
+      display: inline-block; background: var(--gold-light); border: 1px solid var(--gold);
+      color: var(--gold-dark); font-size: 0.75rem; font-weight: 700; padding: 2px 8px;
+      border-radius: 999px; margin-left: 0.5rem; vertical-align: middle;
+    }
 
-    /* Success overlay */
-    .success-overlay {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(19, 78, 74, 0.95);
-      z-index: 1000;
-      justify-content: center;
-      align-items: center;
-      padding: 1.5rem;
+    /* Result panel */
+    .result-panel {
+      display: none; background: var(--card-bg); border: 1.5px solid var(--success);
+      border-radius: var(--radius); padding: 1.25rem 1.4rem; margin-top: 1.5rem; font-size: 0.9rem;
     }
-    .success-overlay.show { display: flex; }
-    .success-box {
-      background: #fff;
-      border-radius: var(--radius);
-      padding: 2.5rem;
-      text-align: center;
-      max-width: 420px;
-      width: 100%;
+    .result-panel.show { display: block; }
+    .result-panel h3 { color: var(--success); margin-bottom: 0.5rem; font-size: 1.05rem; }
+    .result-panel .rp-line { margin-bottom: 0.25rem; color: var(--text-secondary); }
+    .result-panel .rp-line strong { color: var(--text-primary); }
+    .result-panel .btn-pay {
+      display: inline-block; margin-top: 0.8rem; background: var(--teal-900); color: #fff;
+      padding: 0.7rem 1.5rem; border-radius: var(--radius-sm); text-decoration: none; font-weight: 700;
     }
-    .success-icon {
-      width: 64px;
-      height: 64px;
-      background: var(--teal-100);
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin: 0 auto 1.25rem;
-      font-size: 2rem;
-    }
-    .success-box h3 {
-      font-size: 1.35rem;
-      color: var(--teal-900);
-      margin-bottom: 0.5rem;
-    }
-    .success-box p {
-      color: var(--text-secondary);
-      font-size: 0.95rem;
-      margin-bottom: 1.5rem;
-      line-height: 1.6;
-    }
-    .success-box .redirect-text {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-    }
+    .result-panel .btn-pay:hover { background: var(--teal-800); }
+
     .spinner {
-      display: inline-block;
-      width: 18px;
-      height: 18px;
-      border: 2px solid rgba(255,255,255,0.3);
-      border-top-color: #fff;
-      border-radius: 50%;
-      animation: spin 0.7s linear infinite;
-      vertical-align: middle;
-      margin-right: 0.5rem;
+      display: inline-block; width: 18px; height: 18px;
+      border: 2px solid rgba(255,255,255,0.3); border-top-color: #fff; border-radius: 50%;
+      animation: spin 0.7s linear infinite; vertical-align: middle; margin-right: 0.5rem;
     }
     @keyframes spin { to { transform: rotate(360deg); } }
-
     @media (max-width: 600px) {
       .form-row { grid-template-columns: 1fr; }
       .booking-form { padding: 1.5rem; }
-      .tier-summary { flex-direction: column; text-align: center; gap: 0.5rem; }
-      .booking-header .back-link { position: static; display: block; margin-bottom: 0.5rem; }
+      .booking-header .back-link { position: static; display: block; margin-bottom: 0.5rem; transform: none; }
+      .lang-toggle { position: static; transform: none; margin-top: 0.75rem; justify-content: center; }
+      .lang-toggle button { min-height: 44px; min-width: 44px; }
+      .booking-header-wrap { display: flex; flex-direction: column; align-items: center; }
     }
   </style>
+    <link rel="stylesheet" href="assets/css/site-common.css">
 </head>
-<body>
+<body data-lang="en">
 
-  <!-- Header -->
   <header class="booking-header">
     <div class="booking-header-wrap">
-      <a href="/" class="back-link">← Back</a>
+      <a href="/" class="back-link">← Back / 返回</a>
       <div class="brand">YuanU <span>Medical Concierge</span></div>
+      <div class="lang-toggle" role="group" aria-label="language switch">
+        <button data-set-lang="en" class="active">EN</button>
+        <button data-set-lang="zh">中文</button>
+      </div>
     </div>
   </header>
 
-  <!-- Main -->
   <main class="booking-main">
-    <h1 class="booking-title">Complete Your Booking</h1>
-    <p class="booking-subtitle">Please fill in your details below. You will be redirected to PayPal to complete the payment securely.</p>
+    <h1 class="booking-title"><span class="lang-en">Book a Service</span><span class="lang-zh">预约服务</span></h1>
+    <p class="booking-subtitle">
+      <span class="lang-en">Choose a service, review the price (any discount is applied automatically on the server), and complete your details below. You will be taken to a secure payment page.</span>
+      <span class="lang-zh">选择服务并核对价格（抵扣由服务端自动计算），填写必要信息后进入安全支付页面。医院医疗费由您直接支付给医院，不计入下方服务费。</span>
+    </p>
 
-    <!-- Tier Summary (populated by JS) -->
-    <div class="tier-summary" id="tierSummary">
-      <div>
-        <div class="ts-label">Selected Package</div>
-        <div class="ts-name" id="tierName">—</div>
-      </div>
-      <div class="ts-price" id="tierPrice">—</div>
+    <div class="form-error-msg" id="formError"></div>
+    <div class="form-info-msg" id="formInfo"></div>
+
+    <!-- ============ SERVICE SELECTOR ============ -->
+    <h2 class="section-heading"><span class="lang-en">1 · Choose a Service</span><span class="lang-zh">1 · 选择服务</span></h2>
+    <p class="section-heading-sub">
+      <span class="lang-en">The five formal service tiers include bilingual coordination, medical record translation and on-site support. The standalone USD 249 pre-assessment does not include on-site accompaniment, clinic vehicle or airport transfer. Hospital fees are paid by you directly to the hospital and are not part of these fees.</span>
+      <span class="lang-zh">五档正式套餐包含双语协调、病历翻译与现场支持；独立的 249 美元前置评估不含现场陪诊、就诊用车或机场接送。医院费用由您直接支付给医院，不含在上述服务费内。</span>
+    </p>
+
+    <div class="tier-grid" id="tierGrid">
+      <!-- $249 assessment (rendered first, fixed) -->
+      <label class="tier-card featured" data-sku="pre_assessment_249">
+        <input type="radio" name="sku" value="pre_assessment_249" id="sku_assessment">
+        <div class="tier-tag"><span class="lang-en">Pre-assessment</span><span class="lang-zh">前置评估</span></div>
+        <div class="tier-name"><span class="lang-en">Pre-assessment &amp; Hospital Acceptance</span><span class="lang-zh">前置评估与医院接收协调</span></div>
+        <div class="tier-cn" data-role="sub"></div>
+        <div class="tier-price" data-role="price">USD 249</div>
+        <ul class="tier-meta">
+          <li class="lang-en">Hospital/doctor liaison · document pre-review · acceptance confirmation</li>
+          <li class="lang-zh">医院/医生对接 · 资料预审 · 医院接收确认</li>
+        </ul>
+        <div class="assessment-note">
+          <span class="lang-en">This is YuanU's pre-assessment service fee, not a hospital medical fee. It does not include on-site accompaniment, clinic vehicle or airport transfer, and does not guarantee hospital acceptance or treatment outcomes. When you later purchase a full package, this USD 249 is fully credited once against the package price.</span>
+          <span class="lang-zh">这是远游的前置评估服务费，不是医院医疗费；不含现场陪诊、就诊用车或机场接送，不保证医院接收或治疗结果。后续购买正式套餐时，$249 可全额抵扣一次，仅支付尾款。</span>
+        </div>
+      </label>
     </div>
 
-    <!-- Form -->
+    <!-- Balance mode -->
+    <div class="balance-box" id="balanceBox">
+      <div class="bb-title"><span class="lang-en">Already paid the USD 249 pre-assessment?</span><span class="lang-zh">已支付过 $249 前置评估？</span></div>
+      <p class="lang-en" style="font-size:0.84rem;color:var(--text-secondary);">Enter your assessment order ID below. The USD 249 credit will be verified on the server and applied once — a balance payment is created automatically.</p>
+      <p class="lang-zh" style="font-size:0.84rem;color:var(--text-secondary);">在下方输入前置评估订单号。服务端将核验该订单并由您本人使用，一次性抵扣 $249，自动生成尾款订单。</p>
+      <input type="text" id="assessmentOrderId" placeholder="e.g. ord_ab12cd34ef56 / 评估订单号" autocomplete="off">
+      <div class="balance-hint"><span class="lang-en">The credit cannot be withdrawn, reused for multiple orders, or transferred.</span><span class="lang-zh">抵扣不得提现、重复用于多笔订单或转让他人。</span></div>
+    </div>
+
+    <!-- ============ CONTACT DETAILS ============ -->
+    <h2 class="section-heading"><span class="lang-en">2 · Your Details</span><span class="lang-zh">2 · 您的信息</span></h2>
+    <p class="section-heading-sub">
+      <span class="lang-en">We collect only the minimum information needed to coordinate your care. Email is required; phone / WhatsApp / WeChat are optional.</span>
+      <span class="lang-zh">我们仅收集协调就医所需的最少信息。邮箱必填，电话 / WhatsApp / 微信可选。</span>
+    </p>
+
     <form class="booking-form" id="bookingForm" novalidate>
-      <div class="form-error-msg" id="formError"></div>
-
-      <!-- Hidden tier field -->
-      <input type="hidden" id="tierKey" name="tier_key" value="">
-
       <div class="form-group">
-        <label for="fullName">Full Name <span class="req">*</span></label>
-        <input type="text" id="fullName" name="full_name" placeholder="As shown on passport" required>
+        <label for="fullName"><span class="lang-en">Full Name</span><span class="lang-zh">姓名</span> <span class="req">*</span></label>
+        <input type="text" id="fullName" name="full_name" required autocomplete="name" data-en="As shown on passport" data-zh="请按护照填写">
       </div>
 
       <div class="form-row">
         <div class="form-group">
-          <label for="email">Email <span class="req">*</span></label>
-          <input type="email" id="email" name="email" placeholder="you@example.com" required>
+          <label for="email"><span class="lang-en">Email</span><span class="lang-zh">电子邮箱</span> <span class="req">*</span></label>
+          <input type="email" id="email" name="email" required autocomplete="email" placeholder="you@example.com">
         </div>
         <div class="form-group">
-          <label for="phone">Phone / WeChat <span class="req">*</span></label>
-          <input type="tel" id="phone" name="phone" placeholder="+86 / +1 ..." required>
-        </div>
-      </div>
-
-      <div class="form-row">
-        <div class="form-group">
-          <label for="nationality">Nationality</label>
-          <input type="text" id="nationality" name="nationality" placeholder="e.g. United States">
-        </div>
-        <div class="form-group">
-          <label for="persons">Number of Persons</label>
-          <select id="persons" name="persons">
-            <option value="1">1 person</option>
-            <option value="2">2 persons</option>
-            <option value="3">3 persons</option>
-            <option value="4">4 persons</option>
-            <option value="5+">5+ persons</option>
-          </select>
+          <label for="phone"><span class="lang-en">Phone / WhatsApp / WeChat</span><span class="lang-zh">电话 / WhatsApp / 微信</span></label>
+          <input type="tel" id="phone" name="phone" autocomplete="tel" data-en="Optional" data-zh="选填">
         </div>
       </div>
 
       <div class="form-group">
-        <label for="preferredDate">Preferred Date(s)</label>
-        <input type="text" id="preferredDate" name="preferred_date" placeholder="e.g. 2026-09-15 to 2026-09-17">
-        <div class="hint">Your preferred date range for the medical service. We will confirm availability after booking.</div>
+        <label for="preferredDate"><span class="lang-en">Preferred Date(s)</span><span class="lang-zh">期望日期</span></label>
+        <input type="text" id="preferredDate" name="preferred_date" data-en="e.g. 2026-09-15 to 2026-09-17 (optional)" data-zh="例如 2026-09-15 至 2026-09-17（选填）">
       </div>
 
       <div class="form-group">
-        <label for="notes">Additional Notes / Medical Concerns</label>
-        <textarea id="notes" name="notes" placeholder="Any medical conditions, allergies, medications, or special requirements we should know about..."></textarea>
+        <label for="notes"><span class="lang-en">Administrative Notes</span><span class="lang-zh">行政备注</span></label>
+        <textarea id="notes" name="admin_note" data-en="Administrative requests only — e.g. language preference, arrival city, number of accompanying persons. Please do not upload medical records through this field." data-zh="仅填写行政需求——如语言偏好、到达城市、陪同人数。请勿通过本栏提交医疗记录或病历资料。"></textarea>
+        <div class="hint">
+          <span class="lang-en">If you need to share health information for coordination, we will send a separate, non-default consent for sensitive personal information first.</span>
+          <span class="lang-zh">如需提供与协调相关的健康信息，我们会先向您征求敏感个人信息的单独同意，不会默认收集。</span>
+        </div>
+      </div>
+
+      <!-- ============ CONSENT ============ -->
+      <div class="consent-box">
+        <div class="cb-title"><span class="lang-en">Consent &amp; Policies</span><span class="lang-zh">同意与政策</span></div>
+
+        <div class="consent-item">
+          <input type="checkbox" id="termsConsent">
+          <label for="termsConsent" style="font-weight:400;">
+            <span class="lang-en">I have read and agree to the <a href="/terms-of-service.html" target="_blank" rel="noopener">Terms of Service</a> and the <a href="/refund-policy.html" target="_blank" rel="noopener">Refund Policy</a>, including how fees, cancellation and refunds are handled.</span>
+            <span class="lang-zh">我已阅读并同意<a href="/terms-of-service.html" target="_blank" rel="noopener">《服务条款》</a>与<a href="/refund-policy.html" target="_blank" rel="noopener">《退款政策》</a>，包括费用、取消与退款的处理方式。</span>
+          </label>
+        </div>
+
+        <div class="consent-item">
+          <input type="checkbox" id="privacyConsent">
+          <label for="privacyConsent" style="font-weight:400;">
+            <span class="lang-en">I have read and agree to the <a href="/privacy-policy.html" target="_blank" rel="noopener">Privacy Policy</a>.</span>
+            <span class="lang-zh">我已阅读并同意<a href="/privacy-policy.html" target="_blank" rel="noopener">《隐私政策》</a>。</span>
+          </label>
+        </div>
+
+        <div class="consent-item">
+          <input type="checkbox" id="provideHealthInfo">
+          <label for="provideHealthInfo" style="font-weight:400;">
+            <span class="lang-en">I am providing health information (medical documents, symptoms, diagnoses, test results, etc.) to YuanU for the purpose of coordination. <span class="consent-required">(Not pre-selected)</span></span>
+            <span class="lang-zh">我将向远游提供健康信息（病历、症状、诊断、检查结果等）用于就医协调。<span class="consent-required">（非默认勾选）</span></span>
+          </label>
+        </div>
+
+        <div class="consent-item">
+          <input type="checkbox" id="sensitiveConsent">
+          <label for="sensitiveConsent" style="font-weight:400;">
+            <span class="lang-en">I understand that any health information I may share with YuanU is sensitive personal information. I give my separate, voluntary consent for it to be processed and shared as necessary with the hospital, interpreters and other parties solely to coordinate my care. <span class="consent-required">(Not pre-selected — required if you share health information)</span></span>
+            <span class="lang-zh">我了解我向远游提供的任何健康信息属于敏感个人信息。我自愿另行同意其为协调就医之必要，向医院、口译人员及其他必要方进行处理的规则。<span class="consent-required">（非默认勾选——如提供健康信息则必须勾选）</span></span>
+          </label>
+        </div>
+
+        <div class="consent-item">
+          <input type="checkbox" id="crossBorderConsent">
+          <label for="crossBorderConsent" style="font-weight:400;">
+            <span class="lang-en">Where applicable, I consent to my information being provided cross-border to the overseas doctor, insurer or recipient I designate, as described in the Privacy Policy. <span class="consent-required">(Not pre-selected — required only if applicable)</span></span>
+            <span class="lang-zh">如涉及，我同意按隐私政策约定，将我的信息跨境提供给我指定的境外医生、保险公司或接收方。<span class="consent-required">（非默认勾选——仅在适用时勾选）</span></span>
+          </label>
+        </div>
+      </div>
+
+      <!-- ============ ORDER SUMMARY ============ -->
+      <div class="order-summary" id="orderSummary">
+        <div class="os-title"><span class="lang-en">Order Summary</span><span class="lang-zh">订单摘要</span></div>
+        <div class="os-row">
+          <span class="os-label"><span class="lang-en">Service</span><span class="lang-zh">服务</span></span>
+          <span class="os-value" id="osService">—</span>
+        </div>
+        <div class="os-row">
+          <span class="os-label"><span class="lang-en">Order type</span><span class="lang-zh">订单类型</span></span>
+          <span class="os-value" id="osType">—</span>
+        </div>
+        <div class="os-row" id="osCreditRow" hidden>
+          <span class="os-label"><span class="lang-en">Pre-assessment credit</span><span class="lang-zh">前置评估抵扣</span></span>
+          <span class="os-value">−USD 249</span>
+        </div>
+        <div class="os-row os-total">
+          <span class="os-label"><span class="lang-en">Amount due</span><span class="lang-zh">应付金额</span></span>
+          <span class="os-value" id="osAmount">—</span>
+        </div>
+        <div class="os-note" id="osNote" hidden>
+          <span class="lang-en">Your assessment order ID is verified by the server when you submit — the final amount shown here is confirmed after verification.</span>
+          <span class="lang-zh">提交时服务端会核验您的前置评估订单号 —— 请以核验后确认的金额为准。</span>
+        </div>
       </div>
 
       <button type="submit" class="form-submit" id="submitBtn">
-        Continue to PayPal <span class="arrow">→</span>
+        <span class="lang-en">Continue to Payment</span><span class="lang-zh">继续付款</span><span class="arrow">→</span>
       </button>
 
       <div class="form-footer">
-        By continuing, you agree to our <a href="/privacy.html" style="color:var(--teal-700);">Privacy Policy</a>.<br>
-        Your payment is processed securely by PayPal. YuanU does not store your payment details.
+        <span class="lang-en">Your payment is processed securely via PayPal. YuanU does not store your full card details. If PayPal is not yet configured, a clearly-marked test flow is shown instead.</span>
+        <span class="lang-zh">付款通过 PayPal 安全处理，远游不保存您的完整银行卡信息。若 PayPal 暂未配置，将显示明确标注的测试支付流程。</span>
       </div>
     </form>
+
+    <!-- Result -->
+    <div class="result-panel" id="resultPanel">
+      <h3><span class="lang-en">Booking Created</span><span class="lang-zh">预约已创建</span></h3>
+      <div class="rp-line"><span class="lang-en">Booking ID</span><span class="lang-zh">预约号</span>: <strong id="rpBookingId"></strong></div>
+      <div class="rp-line"><span class="lang-en">Order ID</span><span class="lang-zh">订单号</span>: <strong id="rpOrderId"></strong></div>
+      <div class="rp-line" id="rpModeLine"></div>
+      <p id="rpPayNote"></p>
+      <a class="btn-pay" id="rpPayLink" href="#" rel="noopener"><span class="lang-en">Go to secure payment page</span><span class="lang-zh">前往安全支付页面</span> →</a>
+    </div>
   </main>
 
-  <!-- Success Overlay -->
-  <div class="success-overlay" id="successOverlay">
-    <div class="success-box">
-      <div class="success-icon">✓</div>
-      <h3>Booking Received</h3>
-      <p>Your information has been submitted. Redirecting you to PayPal to complete the payment securely...</p>
-      <p class="redirect-text">If you are not redirected automatically, <a href="#" id="manualRedirect" style="color:var(--teal-700);font-weight:600;">click here</a>.</p>
-    </div>
-  </div>
-
   <script>
-    // ========== TIER CONFIGURATION ==========
-    const TIERS = {
-      basic: {
-        name: "Basic Health Screening",
-        nameCn: "基础健康筛查",
-        price: 699,
-        paypalUrl: "https://www.paypal.com/ncp/payment/V4F7M2Y5T594S"
-      },
-      gi: {
-        name: "GI Screening + Endoscopy",
-        nameCn: "健康筛查＋胃肠镜",
-        price: 1799,
-        paypalUrl: "https://www.paypal.com/ncp/payment/PEKECJPKTSA9S"
-      },
-      vip: {
-        name: "VIP Customized Health Screening",
-        nameCn: "VIP 定制化健康筛查",
-        price: 2999,
-        paypalUrl: "https://www.paypal.com/ncp/payment/4A3T7QWZ72PJ8"
-      },
-      service_a: {
-        name: "Service Fee A",
-        nameCn: "服务费 A",
-        price: 999,
-        paypalUrl: "https://www.paypal.com/ncp/payment/CL7ERFGRGKT4J"
-      },
-      service_b: {
-        name: "Service Fee B",
-        nameCn: "服务费 B",
-        price: 1499,
-        paypalUrl: "https://www.paypal.com/ncp/payment/VEZUEBXA3EWDW"
-      },
-      service_c: {
-        name: "Service Fee C",
-        nameCn: "服务费 C",
-        price: 1999,
-        paypalUrl: "https://www.paypal.com/ncp/payment/XHTXWFGYC9VEW"
-      },
-      service_d: {
-        name: "Service Fee D",
-        nameCn: "服务费 D",
-        price: 2499,
-        paypalUrl: "https://www.paypal.com/ncp/payment/WHVSP8Y5B8FKJ"
-      },
-      service_e: {
-        name: "Service Fee E",
-        nameCn: "服务费 E",
-        price: 2999,
-        paypalUrl: "https://www.paypal.com/ncp/payment/Q88SM9U5CUNNC"
-      },
-      service_f: {
-        name: "Service Fee F",
-        nameCn: "服务费 F",
-        price: 3999,
-        paypalUrl: "https://www.paypal.com/ncp/payment/CLJZ5VJNH9S4U"
-      },
-      service_g: {
-        name: "Service Fee G",
-        nameCn: "服务费 G",
-        price: 5999,
-        paypalUrl: "https://www.paypal.com/ncp/payment/USWJFNK9SQKW6"
-      },
-      vip_service: {
-        name: "VIP Service Fee",
-        nameCn: "VIP 服务费",
-        price: 8999,
-        paypalUrl: "https://www.paypal.com/ncp/payment/3LJ7A594LAAKL"
+    (function () {
+      // ---- language toggle (consistent with site) ----
+      var body = document.body;
+      var buttons = document.querySelectorAll('.lang-toggle button');
+      function setLang(lang) {
+        body.setAttribute('data-lang', lang);
+        document.documentElement.setAttribute('lang', lang === 'zh' ? 'zh-CN' : 'en');
+        buttons.forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-set-lang') === lang); });
+        document.querySelectorAll('[data-en]').forEach(function (el) {
+          el.placeholder = (lang === 'zh' && el.getAttribute('data-zh')) ? el.getAttribute('data-zh') : el.getAttribute('data-en');
+        });
+        try { localStorage.setItem('yuanu-lang', lang); } catch (e) {}
+        if (typeof updateSummary === 'function') updateSummary();
       }
-    };
+      buttons.forEach(function (b) { b.addEventListener('click', function () { setLang(b.getAttribute('data-set-lang')); }); });
+      try { var saved = localStorage.getItem('yuanu-lang'); if (saved === 'zh' || saved === 'en') setLang(saved); } catch (e) {}
 
-    // ========== GET TIER FROM URL ==========
-    const urlParams = new URLSearchParams(window.location.search);
-    const tierKey = urlParams.get('tier') || 'basic';
-    const tier = TIERS[tierKey] || TIERS.basic;
+      var pricing = null;
+      var selectedSku = null;
 
-    // Populate UI
-    document.getElementById('tierKey').value = tierKey;
-    document.getElementById('tierName').textContent = tier.name;
-    document.getElementById('tierPrice').innerHTML = '<span class="cur">$</span>' + tier.price.toLocaleString() + '<span style="font-size:0.85rem;color:var(--text-muted);font-weight:400;"> USD</span>';
-    document.title = "Book " + tier.name + " — YuanU Medical Concierge";
+      // ---- pricing from server (single source of truth) ----
+      function loadPricing() {
+        return fetch('/api/pricing', { headers: { Accept: 'application/json' } })
+          .then(function (r) { if (!r.ok) throw new Error('pricing unavailable'); return r.json(); })
+          .then(function (d) { pricing = d.data || d; return pricing; });
+      }
 
-    // Manual redirect link
-    document.getElementById('manualRedirect').href = tier.paypalUrl;
+      // ---- render tier cards from pricing data ----
+      function renderTiers(p) {
+        var grid = document.getElementById('tierGrid');
+        // tiers: order by price asc, but show $1,499+ after lower tiers naturally
+        var tiers = p.tiers.slice().sort(function (a, b) { return a.price - b.price; });
+        tiers.forEach(function (t) {
+          var el = document.createElement('label');
+          el.className = 'tier-card';
+          el.setAttribute('data-sku', t.sku);
+          var b = p.balanceOf ? (p.balanceOf.filter(function (x) { return x.sku === t.sku; })[0] || null) : null;
+          el.innerHTML =
+            '<input type="radio" name="sku" value="' + t.sku + '">' +
+            '<div class="tier-tag"><span class="lang-en">Package</span><span class="lang-zh">套餐</span></div>' +
+            '<div class="tier-name"><span class="lang-en">' + esc(t.nameEn) + '</span><span class="lang-zh">' + esc(t.nameZh) + '</span></div>' +
+            '<div class="tier-price">' + esc(t.priceLabel) + ' <span class="unit">USD</span></div>' +
+            '<ul class="tier-meta">' +
+            '<li class="lang-en">Companion: ' + esc(t.daysEn) + '</li><li class="lang-zh">陪诊：' + esc(t.daysZh) + '</li>' +
+            '<li class="lang-en">Clinic vehicle: ' + esc(t.carEn) + '</li><li class="lang-zh">就诊用车：' + esc(t.carZh) + '</li>' +
+            '<li class="lang-en">Airport transfer: ' + esc(t.airportEn) + '</li><li class="lang-zh">机场接送：' + esc(t.airportZh) + '</li>' +
+            '</ul>' +
+            (b ? '<div class="assessment-note"><span class="lang-en">Balance after USD 249 credit: ' + esc(b.balanceLabel) + '</span><span class="lang-zh">抵扣 $249 后尾款：' + esc(b.balanceLabel) + '</span></div>' : '');
+          grid.appendChild(el);
+        });
+        wireSelection();
+        // sub text for assessment card
+        var qs = grid.querySelector('[data-role="sub"]');
+        if (qs) qs.innerHTML = '<span class="lang-en">Pre-assessment &amp; Hospital Acceptance</span><span class="lang-zh">前置评估与医院接收协调</span>';
+      }
 
-    // ========== FORM SUBMISSION ==========
-    const form = document.getElementById('bookingForm');
-    const submitBtn = document.getElementById('submitBtn');
-    const formError = document.getElementById('formError');
-    const successOverlay = document.getElementById('successOverlay');
+      function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
 
-    function showError(msg) {
-      formError.textContent = msg;
-      formError.classList.add('show');
-    }
-    function clearError() {
-      formError.classList.remove('show');
-      formError.textContent = '';
-    }
-
-    // ========== FORM DATA ENDPOINT ==========
-    // 谭笑注意：将下方 FORM_ENDPOINT 替换为实际的表单接收地址。
-    // 可选方案：
-    //   1. 自有后端 API（如 POST /api/booking）
-    //   2. Formspree: https://formspree.io/（注册后替换为你的 endpoint）
-    //   3. Netlify Forms（如托管在 Netlify）
-    // 如果暂时没有 endpoint，将 FORM_ENDPOINT 留空（''），表单仍会跳转 PayPal，
-    // 但客户填写的信息不会被保存——建议尽快配置。
-    const FORM_ENDPOINT = 'https://beijinghealthcarenavigation.com/api/booking';
-
-    form.addEventListener('submit', async function(e) {
-      e.preventDefault();
-      clearError();
-
-      // Validate required fields
-      const fullName = document.getElementById('fullName').value.trim();
-      const email = document.getElementById('email').value.trim();
-      const phone = document.getElementById('phone').value.trim();
-
-      if (!fullName) { showError('Please enter your full name.'); document.getElementById('fullName').focus(); return; }
-      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showError('Please enter a valid email address.'); document.getElementById('email').focus(); return; }
-      if (!phone) { showError('Please enter your phone number or WeChat ID.'); document.getElementById('phone').focus(); return; }
-
-      // Collect form data
-      const formData = {
-        tier_key: tierKey,
-        tier_name: tier.name,
-        amount: tier.price,
-        currency: 'USD',
-        full_name: fullName,
-        email: email,
-        phone: phone,
-        nationality: document.getElementById('nationality').value.trim(),
-        persons: document.getElementById('persons').value,
-        preferred_date: document.getElementById('preferredDate').value.trim(),
-        notes: document.getElementById('notes').value.trim(),
-        submitted_at: new Date().toISOString(),
-        source: window.location.href
-      };
-
-      // Disable button
-      submitBtn.disabled = true;
-      submitBtn.innerHTML = '<span class="spinner"></span>Processing...';
-
-      try {
-        // Send form data to endpoint (if configured)
-        if (FORM_ENDPOINT) {
-          await fetch(FORM_ENDPOINT, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(formData)
-          });
-        } else {
-          // No endpoint configured — store locally as fallback
-          try {
-            const bookings = JSON.parse(localStorage.getItem('yuanu_bookings') || '[]');
-            bookings.push(formData);
-            localStorage.setItem('yuanu_bookings', JSON.stringify(bookings));
-          } catch(e) { /* localStorage may be unavailable */ }
+      function selectTier(sku) {
+        selectedSku = sku;
+        document.querySelectorAll('.tier-card').forEach(function (c) {
+          c.classList.toggle('selected', c.getAttribute('data-sku') === sku);
+        });
+        var radio = document.querySelector('.tier-card[data-sku="' + sku + '"] input');
+        if (radio) radio.checked = true;
+        // keep address and submitted value in sync (e.g. ?sku=pre_assessment_249)
+        var url = new URL(window.location.href);
+        if (url.searchParams.get('sku') !== sku) {
+          url.searchParams.set('sku', sku);
+          window.history.replaceState(null, '', url.toString());
         }
-      } catch(err) {
-        // Even if form submission fails, still redirect to PayPal
-        console.warn('Form data submission failed, continuing to PayPal:', err);
+        if (typeof updateSummary === 'function') updateSummary();
       }
 
-      // Show success overlay
-      successOverlay.classList.add('show');
+      // Assessment card + package cards share the same selection behavior:
+      // mouse click on the card, keyboard arrow/space on the radio, and radio change.
+      function wireSelection() {
+        document.querySelectorAll('.tier-card').forEach(function (c) {
+          if (c.getAttribute('data-wired')) return;
+          c.setAttribute('data-wired', '1');
+          c.addEventListener('click', function () { selectTier(c.getAttribute('data-sku')); });
+        });
+        document.querySelectorAll('input[name="sku"]').forEach(function (r) {
+          if (r.getAttribute('data-wired')) return;
+          r.setAttribute('data-wired', '1');
+          r.addEventListener('change', function () { selectTier(r.value); });
+        });
+      }
 
-      // Redirect to PayPal after short delay
-      setTimeout(function() {
-        window.location.href = tier.paypalUrl;
-      }, 2000);
-    });
+      // ---- form error/info helpers ----
+      var formError = document.getElementById('formError');
+      var formInfo = document.getElementById('formInfo');
+      function showError(msg) { formError.textContent = msg; formError.classList.add('show'); }
+      function clearError() { formError.classList.remove('show'); formError.textContent = ''; }
+      function showInfo(msg) { formInfo.textContent = msg; formInfo.classList.add('show'); }
+      function clearInfo() { formInfo.classList.remove('show'); formInfo.textContent = ''; }
+
+      // ---- order summary (P1: submit-before feedback) ----
+      var pricingTiers = null;       // full pricing tiers row (assessment card not included)
+      var assessmentMeta = null;     // { price, priceLabel }
+      var creditPerTier = {};        // sku -> balance row from /api/pricing balanceOf
+      var pendingAssessmentId = null;
+
+      var money = function (n) { return n.toLocaleString('en-US'); };
+
+      function updateSummary() {
+        var os = document.getElementById('orderSummary');
+        var serviceEl = document.getElementById('osService');
+        var typeEl = document.getElementById('osType');
+        var creditRow = document.getElementById('osCreditRow');
+        var amountEl = document.getElementById('osAmount');
+        var note = document.getElementById('osNote');
+        if (!pricingTiers || !assessmentMeta) { os.removeAttribute('data-ready'); return; }
+        os.setAttribute('data-ready', '1');
+        var zh = document.body.getAttribute('data-lang') === 'zh';
+        var assessOrderId = document.getElementById('assessmentOrderId').value.trim();
+        var isAssessment = selectedSku === 'pre_assessment_249';
+        var tier = isAssessment ? null : (pricingTiers.filter(function (t) { return t.sku === selectedSku; })[0] || null);
+        if (isAssessment) {
+          serviceEl.textContent = zh ? (assessmentMeta.nameZh || '前置评估与医院接收协调') : (assessmentMeta.nameEn || 'Pre-assessment & Hospital Acceptance Coordination');
+          typeEl.textContent = zh ? '前置评估（assessment）' : 'Pre-assessment (assessment)';
+          creditRow.hidden = true;
+          amountEl.textContent = 'USD ' + money(assessmentMeta.price);
+          note.hidden = true;
+          return;
+        }
+        if (!tier) {
+          serviceEl.textContent = '—';
+          typeEl.textContent = '—';
+          creditRow.hidden = true;
+          amountEl.textContent = '—';
+          note.hidden = true;
+          return;
+        }
+        serviceEl.textContent = zh ? tier.nameZh : tier.nameEn;
+        var bal = creditPerTier[selectedSku];
+        if (assessOrderId && bal) {
+          // balance mode: USD 249 credit applied, server verifies at submit
+          typeEl.textContent = zh ? '抵扣尾款（balance）' : 'Balance payment (balance)';
+          creditRow.hidden = false;
+          amountEl.textContent = 'USD ' + money(bal.balancePrice);
+          note.hidden = false;
+          pendingAssessmentId = assessOrderId;
+        } else if (assessOrderId && !bal) {
+          // an ID was typed for a tier that cannot use a credit — pending server check
+          typeEl.textContent = zh ? '抵扣尾款（balance，待服务端核验）' : 'Balance payment (balance, server check pending)';
+          creditRow.hidden = true;
+          amountEl.textContent = 'USD ' + money(tier.price);
+          note.hidden = false;
+          pendingAssessmentId = assessOrderId;
+        } else {
+          typeEl.textContent = zh ? '正式套餐（full_service）' : 'Full-service package (full_service)';
+          creditRow.hidden = true;
+          amountEl.textContent = 'USD ' + money(tier.price);
+          note.hidden = true;
+          pendingAssessmentId = null;
+        }
+      }
+
+      document.getElementById('assessmentOrderId').addEventListener('input', updateSummary);
+
+      // ---- build payload ----
+      function buildPayload() {
+        var balanceMode = document.getElementById('assessmentOrderId').value.trim();
+        var payload = {
+          sku: selectedSku,
+          name: document.getElementById('fullName').value.trim(),
+          email: document.getElementById('email').value.trim(),
+          phone: document.getElementById('phone').value.trim(),
+          preferredDate: document.getElementById('preferredDate').value.trim(),
+          adminNote: document.getElementById('notes').value.trim(),
+          termsVersion: (pricing && pricing.legal && pricing.legal.termsVersion) || '2026-07-14',
+          privacyVersion: (pricing && pricing.legal && pricing.legal.privacyVersion) || '2026-07-14',
+          providesHealthInfo: document.getElementById('provideHealthInfo').checked,
+          sensitiveConsent: document.getElementById('sensitiveConsent').checked,
+          crossBorderConsent: document.getElementById('crossBorderConsent').checked,
+          idempotencyKey: (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : (Date.now() + '-' + Math.random().toString(36).slice(2))
+        };
+        if (balanceMode) { payload.balanceMode = true; payload.assessmentOrderId = balanceMode; }
+        return payload;
+      }
+
+      // ---- submit ----
+      var form = document.getElementById('bookingForm');
+      var submitBtn = document.getElementById('submitBtn');
+      function resetResult() {
+        document.getElementById('resultPanel').classList.remove('show');
+        document.getElementById('rpPayLink').setAttribute('href', '#');
+      }
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        clearError(); clearInfo();
+        resetResult();
+
+        if (!selectedSku) { showError('Please choose a service first. / 请先选择服务。'); return; }
+        var payload = buildPayload();
+        if (!payload.name) { showError('Please enter your name. / 请填写姓名。'); return; }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.email)) { showError('Please enter a valid email address. / 请填写有效邮箱。'); return; }
+        if (!document.getElementById('termsConsent').checked || !document.getElementById('privacyConsent').checked) {
+          showError('Please accept the Terms of Service and Privacy Policy. / 请同意服务条款与隐私政策。'); return;
+        }
+        if (document.getElementById('provideHealthInfo').checked && !document.getElementById('sensitiveConsent').checked) {
+          showError('You chose to share health information. Please also give your separate consent for sensitive personal information, or uncheck the health-information option. / 您选择提供健康信息，请同时勾选敏感个人信息单独同意；若不提供健康信息请取消该项。');
+          return;
+        }
+
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<span class="spinner"></span><span class="lang-en">Processing...</span><span class="lang-zh">处理中...</span>';
+
+        fetch('/api/booking', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        }).then(function (r) {
+          return r.json().then(function (d) { return { ok: r.ok, http: r.status, data: d }; });
+        }).then(function (res) {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = '<span class="lang-en">Continue to Payment</span><span class="lang-zh">继续付款</span><span class="arrow">→</span>';
+          if (!res.ok || !res.data.ok) {
+            var msg = (res.data && res.data.error) || 'Booking failed. Please check your input and retry. / 预约失败，请检查后重试。';
+            resetResult();
+            showError(msg);
+            return;
+          }
+          // success: show info + payment link, do NOT pretend payment is done
+          renderResult(res.data);
+        }).catch(function (err) {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = '<span class="lang-en">Continue to Payment</span><span class="lang-zh">继续付款</span><span class="arrow">→</span>';
+          resetResult();
+          showError('Network error — your booking was not submitted. Please retry. / 网络异常，预约未提交，请重试。');
+        });
+      });
+
+      function renderResult(d) {
+        document.getElementById('rpBookingId').textContent = d.booking_id;
+        document.getElementById('rpOrderId').textContent = d.order_id;
+        var modeLine = document.getElementById('rpModeLine');
+        var payNote = document.getElementById('rpPayNote');
+        var link = document.getElementById('rpPayLink');
+        link.href = d.pay_link || '#';
+        if (d.payment_mode === 'mock') {
+          modeLine.innerHTML = '<span class="lang-en">Payment mode</span><span class="lang-zh">支付方式</span>: <strong>Test / mock (PayPal not configured yet)</strong> <span class="test-mode-badge">TEST</span>';
+          payNote.textContent = 'Test environment: this is a simulated payment used for verification only — no real charge is made and the order is not yet paid. / 测试环境：本次为模拟支付，仅用于流程验证，不会真实扣款，订单尚未完成支付。';
+        } else {
+          modeLine.textContent = 'Payment: PayPal';
+          payNote.textContent = 'You will be redirected to PayPal. Your order is not paid until PayPal confirms the payment. / 您将被引导至 PayPal。在 PayPal 确认收款前，您的订单尚未完成支付。';
+        }
+        document.getElementById('resultPanel').classList.add('show');
+        document.getElementById('resultPanel').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+
+      // ---- boot ----
+      loadPricing().then(function (p) {
+        pricingTiers = p.tiers;
+        assessmentMeta = p.assessment;
+        if (p.balanceOf) {
+          p.balanceOf.forEach(function (b) { creditPerTier[b.sku] = b; });
+        }
+        wireSelection();
+        renderTiers(p);
+        renderBalanceHint(p);
+        var qs = new URLSearchParams(window.location.search);
+        var skuParam = qs.get('sku');
+        if (skuParam) {
+          var found = p.tiers.some(function (t) { return t.sku === skuParam; }) || skuParam === 'pre_assessment_249';
+          if (found) selectTier(skuParam);
+        }
+        updateSummary();
+      }).catch(function (err) {
+        showError('Unable to load pricing from server. Please refresh. / 无法加载价格配置，请刷新页面。');
+      });
+
+      function renderBalanceHint(p) {
+        // nothing static needed; pricing is rendered in each card
+      }
+    })();
   </script>
 
+  <script src="assets/js/site-common.js" defer></script>
 </body>
 </html>

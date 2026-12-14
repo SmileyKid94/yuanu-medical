@@ -186,3 +186,18 @@ main.page { min-height: 60vh; }
     .yu-pricing .fee-grid { grid-template-columns: repeat(2, 1fr); gap: 0.75rem; }
     .yu-pricing .fee-card { padding: 1.25rem 1rem; }
   }
+
+  /* ===== Digestive feature block (home) ===== */
+  .yu-pricing .fee-meta { font-size: 0.8rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 1rem; }
+
+  .digestive-feature { background: linear-gradient(135deg, #f8fafc 0%, #eef4f8 100%); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .digestive-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; align-items: start; }
+  .digestive-text .eyebrow { margin-bottom: 0.75rem; }
+  .digestive-text h2 { font-size: 1.75rem; margin-bottom: 1rem; }
+  .digestive-text p { margin-bottom: 0.9rem; line-height: 1.75; }
+  .digestive-emergency { background: #fff; border: 1.5px solid var(--gold); border-radius: var(--radius-sm); padding: 1.5rem 1.75rem; }
+  .digestive-emergency h3 { margin-bottom: 0.75rem; }
+  .digestive-emergency p { line-height: 1.7; }
+  @media (max-width: 860px) {
+    .digestive-grid { grid-template-columns: 1fr; }
+  }
