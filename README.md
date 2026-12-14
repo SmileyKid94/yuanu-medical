@@ -14,7 +14,7 @@ Bilingual (EN / 中文) website with booking, order, and PayPal payment API (`se
 - `/api/*` routes are handled by `api/index.js` (delegating to `server.cjs`) via `vercel.json` rewrites.
 - Backend files (`server.cjs`, `lib/*`, `db/*`, `scripts/*`, `config/*`, `*.md`, etc.) are blocked from direct static download and return `404`.
 - **Required Vercel Environment Variables (Production):**
-  - `PGDATABASE_URL` — PostgreSQL connection string (initialize schema with `db/schema.sql`)
+  - Database: `PGDATABASE_URL`, or the Supabase integration variables `POSTGRES_URL_NON_POOLING` / `POSTGRES_URL` (already injected when the database is connected). Initialize tables with `db/schema.sql`.
   - `PUBLIC_BASE_URL` — `https://beijinghealthcarenavigation.com`
   - `PAYPAL_CLIENT_ID`, `PAYPAL_CLIENT_SECRET`, `PAYPAL_MODE` (`sandbox` then `live`), `PAYPAL_WEBHOOK_ID` (configure per `USD249_PayPal配置步骤_中文.md`)
 - Do **NOT** set test variables (`PAYPAL_API_BASE`, `YUANU_TEST_ALLOW_MOCK_CAPTURE`, `MOCK_DB_FILE`) in production.

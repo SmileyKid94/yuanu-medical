@@ -78,3 +78,11 @@ CREATE INDEX IF NOT EXISTS idx_orders_booking   ON orders(booking_id);
 CREATE INDEX IF NOT EXISTS idx_orders_gateway   ON orders(gateway_order_id);
 CREATE INDEX IF NOT EXISTS idx_consents_booking ON consents(booking_id);
 CREATE INDEX IF NOT EXISTS idx_payments_order   ON payments(order_id);
+
+-- Supabase 会通过 PostgREST 暴露 public 表。开启 RLS 且不建公开策略后，
+-- anon/authenticated 无法读写；服务端使用的 postgres 角色不受 RLS 限制。
+ALTER TABLE bookings ENABLE ROW LEVEL SECURITY;
+ALTER TABLE consents ENABLE ROW LEVEL SECURITY;
+ALTER TABLE orders ENABLE ROW LEVEL SECURITY;
+ALTER TABLE payments ENABLE ROW LEVEL SECURITY;
+ALTER TABLE payment_events ENABLE ROW LEVEL SECURITY;
